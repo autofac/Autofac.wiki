@@ -89,7 +89,7 @@ Using this registration would look like:
 
     var card = container.Resolve<CreditCard>(new NamedParameter("accountId", "12345"));
 
-A cleaner, type-safe syntax can be achieved if a delegate to create `CreditCard`s is declared and [[Delegate Factories|a delegate factory]] is used.
+A cleaner, type-safe syntax can be achieved if a delegate to create `CreditCard`s is declared and [[a delegate factory|Delegate Factories]] is used.
 
 **Default Service**
 
