@@ -1,5 +1,3 @@
-# XML configuration is useful for components that depend on the deployment environment.
-
 # Introduction
 
 Most IoC containers provide a programmatic interface as well as XML configuration support, and Autofac is no exception.
@@ -8,92 +6,129 @@ Autofac encourages programmatic configuration through the `ContainerBuilder` cla
 
 *Before diving too deeply into XML configuration, be sure to read [[Structuring With Modules]] - this explains how to handle more complex scenarios than the basic XML component registration will allow.*
 
-# Syntax
+# Reference the Autofac.Configuration NuGet Package
+To use the XML configuration facility, your application should reference the `Autofac.Configuration` NuGet package.
 
-Autofac can read standard .NET application config files. These are the ones called *!AppName*.config.
+# Registering the XML
+Autofac can read standard .NET application config files like `app.config` or `web.config`. Alternatively, you can use your own XML file not connected to your application configuration and manually push it through the configuration system.
 
-You need to declare a section handler somewhere near the top of your config file.
+## Using Application Configuration
+If you want to put Autofac in your application configuration file, you need to declare a section handler somewhere near the top of your config file.
 
     <?xml version="1.0" encoding="utf-8" ?>
     <configuration>
-    	<configSections>
-    		<section name="autofac" type="Autofac.Configuration.SectionHandler, Autofac.Configuration"/>
-    	</configSections>
+      <configSections>
+        <section name="autofac" type="Autofac.Configuration.SectionHandler, Autofac.Configuration"/>
+      </configSections>
 
-Then, provide a section describing your components:
+Then your application configuration file should contain the named section (e.g., `autofac`) with the Autofac configuration XML.
 
-    	<autofac defaultAssembly="Autofac.Example.Calculator.Api">
-    		<components>
-    			<component
-    				type="Autofac.Example.Calculator.Addition.Add, Autofac.Example.Calculator.Addition"
-    				service="Autofac.Example.Calculator.Api.IOperation" />
-    
-    			<component
-    				type="Autofac.Example.Calculator.Division.Divide, Autofac.Example.Calculator.Division"
-    				service="Autofac.Example.Calculator.Api.IOperation" >
-    				<parameters>
-    					<parameter name="places" value="4" />
-    				</parameters>
-    			</component>
+In your application, you need to register the `Autofac.Configuration.ConfigurationSettingsReader` and tell it the name of your configuration section.
 
-The `defaultAssembly` attribute is optional, allowing namespace-qualified rather than fully-qualified type names to be used. This can save some clutter and typing, especially if you use one configuration file per assembly (see Additional Config Files below.)
+    var builder = new ContainerBuilder();
+    builder.RegisterModule(new ConfigurationSettingsReader("autofac"));
+    // Register other components and call Build() to create the container...
 
-## Valid 'component' Attributes
+## Using Your Own XML File
+If you don't want your Autofac config tied to your application configuration file, you can create a separate, standalone XML file with the Autofac XML configuration. The root node will be the same thing that you'd normally see in the application config, like...
+
+    <?xml version="1.0" encoding="utf-8" ?>
+    <autofac>
+      <components>
+        <!-- ... -->
+      <components>
+      <modules>
+        <!-- ... -->
+      </modules>
+    </autofac>
+
+In your application, you need to register the `Autofac.Configuration.XmlFileReader` and tell it the location of your file.
+
+    var builder = new ContainerBuilder();
+    builder.RegisterModule(new XmlFileReader("autofac.config"));
+    // Register other components and call Build() to create the container...
+
+# Syntax
+Your Autofac XML configuration should describe components, modules, and referenced files:
+
+    <autofac defaultAssembly="Autofac.Example.Calculator.Api">
+      <components>
+        <component
+          type="Autofac.Example.Calculator.Addition.Add, Autofac.Example.Calculator.Addition"
+          service="Autofac.Example.Calculator.Api.IOperation" />
+        <component
+          type="Autofac.Example.Calculator.Division.Divide, Autofac.Example.Calculator.Division"
+          service="Autofac.Example.Calculator.Api.IOperation"
+          inject-properties="yes">
+          <parameters>
+            <parameter name="places" value="4" />
+          </parameters>
+          <properties>
+            <property name="EnableExceptions" value="true" />
+          </properties>
+        </component>
+      </components>
+      <modules>
+        <module type="CalculationModule" />
+      </modules>
+      <files>
+        <file name="Controllers.config" section="controllers" />
+        <file name="Services.config" />
+      </files>
+    </autofac>
+        
+
+The `defaultAssembly` attribute is optional, allowing namespace-qualified rather than fully-qualified type names to be used. This can save some clutter and typing, especially if you use one configuration file per assembly (see "Additional Config Files," below).
+
+## Registering Components
+You can register individual components by adding `component` elements to the `components` section.
+
+### `component` Attributes
 
 The following can be used as attributes on the `component` element (defaults are the same as for the programmatic API):
 
-<table>
-  <tr><td>**Attribute Name**</td><td>**Description**</td><td>**Valid Values**</td></tr>
-  <tr><td>`type`</td><td>The only required attribute. The concrete class of the component (assembly-qualified if in an assembly other than the default.)</td><td>Any .NET type name that can be created through reflection.</td></tr>
-  <tr><td>`service`</td><td>A service exposed by the component. For more than one service, use the nested `services` element.</td><td>As for `type`.</td></tr>
-  <tr><td>`instance-scope`</td><td>Instance scope - see [[Instance Scope]].</td><td>`per-dependency`, `single-instance` or `per-lifetime-scope`</td></tr>
-  <tr><td>`instance-ownership`</td><td>Container's ownership over the instances - see the `InstanceOwnership` enumeration.</td><td>`lifetime-scope` or `external`</td></tr>
-  <tr><td>`name`</td><td>A string name for the component.</td><td>Any non-empty string value.</td></tr>
-  <tr><td>`inject-properties`</td><td>Enable property (setter) injection for the component.</td><td>`yes`, `no`.</td></tr>
-</table>
+|**Attribute Name**|**Description**|**Valid Values**|
+|------------------|---------------|----------------|
+|`type`|The only required attribute. The concrete class of the component (assembly-qualified if in an assembly other than the default.)|Any .NET type name that can be created through reflection.|
+|`service`|A service exposed by the component. For more than one service, use the nested `services` element.|As for `type`.|
+|`instance-scope`|Instance scope - see [[Instance Scope]].|`per-dependency`, `single-instance` or `per-lifetime-scope`|
+|`instance-ownership`|Container's ownership over the instances - see the `InstanceOwnership` enumeration.|`lifetime-scope` or `external`|
+|`name`|A string name for the component.|Any non-empty string value.|
+|`inject-properties`|Enable property (setter) injection for the component.|`yes`, `no`.|
 
-## Valid 'component' Nested Elements
+### `component` Nested Elements
 
-<table>
-  <tr><td>**Element**</td><td>**Description**</td></tr>
-  <tr><td>`services`</td><td>A list of `service` elements, whose element content contains the names of types exposed as services by the component (see the `service` attribute.)</td></tr>
-  <tr><td>`parameters`</td><td>A list of explicit constructor parameters to set on the instances (see example above.)</td></tr>
-  <tr><td>`properties`</td><td>A list of explicit property values to set (syntax as for `parameters`.)</td></tr>
-  <tr><td>`metadata`</td><td>A list of `item` nodes with `name`, `value` and `type` attributes.</td></tr>
-</table>
+|**Element**|**Description**|
+|-----------|---------------|
+|`services`|A list of `service` elements, whose element content contains the names of types exposed as services by the component (see the `service` attribute.)|
+|`parameters`|A list of explicit constructor parameters to set on the instances (see example above.)|
+|`properties`|A list of explicit property values to set (syntax as for `parameters`.)|
+|`metadata`|A list of `item` nodes with `name`, `value` and `type` attributes.|
 
 There are some features missing from the XML configuration syntax that are available through the programmatic API - for example registration of generics. Using modules is recommended in these cases.
 
-# Modules
+## Registering Modules
+Configuring the container using components is very fine-grained and can get verbose quickly. Autofac has support for packaging components into [[Structuring With Modules|modules]] in order to encapsulate implementation while providing flexible configuration. 
 
-Configuring the container using components is very fine-grained and can get verbose quickly. Autofac has support for packaging components into [[Structuring With Modules|Modules]] in order to encapsulate implementation while providing flexible configuration. 
+### `module` Attributes
 
-Modules are registered by type:
+|**Attribute Name**|**Description**|**Valid Values**|
+|------------------|---------------|----------------|
+|`type`|Required. The concrete class of the module to register.|Any .NET implementation of `Autofac.IModule` that can be created through reflection.|
 
-    <modules>
-      <module type="MyModule" />
+### `module` Nested Elements
 
-You can add nested `parameters` and `properties` to a module registration in the same manner as for components above.
+|**Element**|**Description**|
+|-----------|---------------|
+|`parameters`|A list of explicit constructor parameters to set on the modules see example above).|
+|`properties`|A list of explicit property values to set (syntax as for `parameters`).|
 
-# Additional Config Files
+## Referencing Additional Config Files
+You can include additional config files by specifying `file` elements.
 
-You can include additional config files using:
+### `file` Attributes
 
-    <files>
-      <file name="Controllers.config" section="controllers" />
-
-# Configuring the Container
-
-First, you must **reference Autofac.Configuration.dll in from your project**.
-
-To configure the container use a `ConfigurationSettingsReader` initialised with the name you gave to your XML configuration section.
-
-    var builder = new ContainerBuilder();
-    builder.RegisterModule(new ConfigurationSettingsReader("mycomponents"));
-    // Register other components and call Build() to create the container...
-
-The container settings reader will override default components already registered; you can write your application so that it will run with sensible defaults and then override only those component registrations necessary for a particular deployment.
-
-## Multiple Files or Sections
-
-You can use multiple settings readers in the same container, to read different sections or even different config files if the filename is supplied to the `ConfigurationSettingsReader` constructor.
+|**Attribute Name**|**Description**|**Valid Values**|
+|------------------|---------------|----------------|
+|`name`|Required. The name of the XML configuration file that will be referenced.|A string with the filename. You may have to set this to an absolute path if Autofac can't find it.|
+|`section`|An optional configuration section name, if the XML configuration file is in the same structure as application configuration files.|A string with the name of the section. Omit this attribute if the external config file is not in the same section format as application config files.|
