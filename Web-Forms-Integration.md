@@ -1,5 +1,3 @@
-# Integrating with ASP.NET Web Forms.
-
 # Project Setup
 
 To add Autofac ASP.NET web forms integration to your project, at a minimum you need to:
