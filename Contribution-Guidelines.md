@@ -18,7 +18,7 @@ If your suggestion applies to a broad range of users and scenarios, it will be c
 
 ## Fix a Defect
 
-If you have an issue you'd like fixed, you may also contribute those fixes. **Make sure the issue gets filed in the [Issue Tracker](http://code.google.com/p/autofac/issues/list)** so it can be considered.
+If you have an issue you'd like fixed, you may also contribute those fixes. **Make sure the issue gets filed in the [Issue Tracker](../issues)** so it can be considered.
 
 ## Mercurial vs. Patches
 
