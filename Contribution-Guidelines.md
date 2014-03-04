@@ -60,16 +60,16 @@ For core integration assemblies (Autofac.Integration.`*`) the latest version of 
 
 The Autofac.Extras features include assemblies that depend on other Open Source (OSS) libraries. It is important when including new dependencies that:
 
-1. The project can be built straight out of Mercurial (no additional installation needs to take place on the developer's machine). This means !NuGet package references and/or checking in dependencies.
+1. The project can be built straight out of Mercurial (no additional installation needs to take place on the developer's machine). This means NuGet package references and/or checking in dependencies.
 1. Any third-party libraries have licenses compatible with Autofac's (the GPL and licenses like it are incompatible - please ask on the discussion forum if you're unsure).
 
 ## Build Process
 
 Your contribution will need to be included in the main Autofac solution so it can be included in the build.
 
-If it is a new assembly, you will also need to provide the generation of !NuGet packages (library and symbol/source) so the assembly can be published. You should be able to follow the conventions already in the codeline to accomplish this.
+If it is a new assembly, you will also need to provide the generation of NuGet packages (library and symbol/source) so the assembly can be published. You should be able to follow the conventions already in the codeline to accomplish this.
 
-**All projects run full !FxCop analysis** using a common ruleset. Any new assemblies should also participate in this.
+**All projects run full FxCop analysis** using a common ruleset. Any new assemblies should also participate in this.
 
 ## Unit Tests
 
@@ -93,7 +93,7 @@ For new features, consider adding an end-to-end example like the AggregateServic
 
 ## Coding Standards
 
-Normal .NET coding guidelines apply. See the [Framework Design Guidelines](http://msdn.microsoft.com/en-us/library/ms229042.aspx) for suggestions. If you have access to !ReSharper, code should be 'green' - that is, have no !ReSharper warnings or errors with the default settings.
+Normal .NET coding guidelines apply. See the [Framework Design Guidelines](http://msdn.microsoft.com/en-us/library/ms229042.aspx) for suggestions. If you have access to ReSharper, code should be 'green' - that is, have no ReSharper warnings or errors with the default settings.
 
 Autofac source code uses four spaces for indents (rather than tabs).
 
