@@ -20,9 +20,9 @@ If your suggestion applies to a broad range of users and scenarios, it will be c
 
 If you have an issue you'd like fixed, you may also contribute those fixes. **Make sure the issue gets filed in the [Issue Tracker](../issues)** so it can be considered.
 
-## Mercurial vs. Patches
+## Git vs. Patches
 
-Regardless of whether your contribution is accepted for the Core or the Extras, the preferred means of integrating the code is via Mercurial rather than a patch. Google Code offers the ability to create a public 'fork' of the Autofac repository in which you can commit changes to later be pulled into the main Autofac repository.
+Regardless of whether your contribution is accepted for the Core or the Extras, the preferred means of integrating the code is via Git rather than a patch. GitHub offers the ability to create a public '[fork](https://help.github.com/articles/fork-a-repo)' of the Autofac repository in which you can commit changes to later be pulled into the main Autofac repository.
 
 If you plan to have ongoing input into the project, ask on the discussion list to be added to the committers list. Setting this up will permit issues from the issue tracker to be assigned to you, which is convenient when maintaining code contributions.
 
@@ -48,7 +48,7 @@ By contributing to Autofac, you assert that:
 
 ## Developer Environment
 
-There is a **README file in the root of the codeline** that explains the expected developer environment and how to build the project.
+There is a **README file in the root of the codeline** (or [read it on GitHub](../blob/master/README.md))that explains the expected developer environment and how to build the project.
 
 If your contribution somehow changes the required environment, this document needs to be updated.
 
@@ -60,7 +60,7 @@ For core integration assemblies (Autofac.Integration.`*`) the latest version of 
 
 The Autofac.Extras features include assemblies that depend on other Open Source (OSS) libraries. It is important when including new dependencies that:
 
-1. The project can be built straight out of Mercurial (no additional installation needs to take place on the developer's machine). This means NuGet package references and/or checking in dependencies.
+1. The project can be built straight out of Git (no additional installation needs to take place on the developer's machine). This means NuGet package references and/or checking in dependencies.
 1. Any third-party libraries have licenses compatible with Autofac's (the GPL and licenses like it are incompatible - please ask on the discussion forum if you're unsure).
 
 ## Build Process
@@ -85,7 +85,7 @@ Code review is a great way to share knowledge of how Autofac's internals work, a
 
 It is *strongly* encouraged that you update the Autofac wiki when making changes. If your changes impact existing features, the wiki may be updated regardless of whether a binary distribution has been made that includes the changes. A note discussing the version in which behavior changed can be included inline in the wiki, but don't leave obsolete documentation in place - **the documentation on the wiki should remain current so it's not confusing to the reader**.
 
-For new features, consider adding an end-to-end example like the AggregateService or MefIntegration pages. This will help users get up to speed and correctly use your feature. There isn't much point contributing code that no one knows how to use :)
+For new features, consider adding an end-to-end example like the [[Aggregate Service]] or [[Mef Integration]] pages. This will help users get up to speed and correctly use your feature. There isn't much point contributing code that no one knows how to use :)
 
 **Autofac generates documentation from XML API comments in the code.** Please include these comments when contributing.
 
@@ -111,5 +111,5 @@ If your contribution is accepted to Autofac.Extras it is unlikely that the rest 
 
 # The Wiki
 
-If you are doing some renaming or major changes to the wiki, it's easier to check it out and work in a text editor sometimes than it is to do things through the GUI. The location of the wiki source in Mercurial is:
-https://your.username@code.google.com/p/autofac.wiki/
+If you are doing some renaming or major changes to the wiki, it's easier to check it out and work in a text editor sometimes than it is to do things through the GUI. The location of the wiki source in GitHub is:
+https://github.com/autofac/Autofac.wiki.git
