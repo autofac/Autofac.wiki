@@ -4,7 +4,7 @@
 
 ## Changes
 
-- Resolved issue #476: Updated Castle.Core reference to 3.2.2 for all consuming packages. A critical bug fix was made available for Dynamic Proxy.
+- Resolved issue #[476](../issues/476): Updated Castle.Core reference to 3.2.2 for all consuming packages. A critical bug fix was made available for Dynamic Proxy.
 
 # 3.0.2
 
@@ -16,4 +16,4 @@
 
 ## Bug Fixes
 
-- Resolved  Issue 409: Updated Castle references to 3.2.0.
+- Resolved  Issue #[409](../issues/409): Updated Castle references to 3.2.0.
