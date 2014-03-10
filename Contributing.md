@@ -4,7 +4,7 @@
 
 If you'd like to contribute code or documentation to Autofac, post on the newsgroup. Patches and integrations are welcomed.
 
-Some suggestions for non-code contributions are provided [here](http://kozmic.pl/archive/2009/09/09/how-to-contribute-to-open-source-without-writing-a-single-again.aspx).
+Some suggestions for non-code contributions are provided [here](http://kozmic.net/2009/09/06/how-to-contribute-to-open-source-without-writing-a-single-again/).
 
 Your contributions must be your own work and licensed under the same terms as Autofac.
 
