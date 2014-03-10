@@ -11,25 +11,28 @@ If you have this situation, there are some important things to remember:
 
 Example:
 
-    class DependsByProp1
-    {
-      public DependsByProp2 Dependency { get; set; }
-    }
-    
-    class DependsByProp2
-    {
-      public DependsByProp1 Dependency { get; set; }
-    }
-    
-    // ...
-    
-    var cb = new ContainerBuilder();
-    cb.RegisterType<DependsByProp1>()
-      .InstancePerLifetimeScope()
-      .PropertiesAutowired(PropertyWiringOptions.AllowCircularDependencies);
-    cb.RegisterType<DependsByProp2>()
-      .InstancePerLifetimeScope()
-      .PropertiesAutowired(PropertyWiringOptions.AllowCircularDependencies);
+
+```csharp
+class DependsByProp1
+{
+  public DependsByProp2 Dependency { get; set; }
+}
+
+class DependsByProp2
+{
+  public DependsByProp1 Dependency { get; set; }
+}
+
+// ...
+
+var cb = new ContainerBuilder();
+cb.RegisterType<DependsByProp1>()
+  .InstancePerLifetimeScope()
+  .PropertiesAutowired(PropertyWiringOptions.AllowCircularDependencies);
+cb.RegisterType<DependsByProp2>()
+  .InstancePerLifetimeScope()
+  .PropertiesAutowired(PropertyWiringOptions.AllowCircularDependencies);
+```
 
 # Constructor/Property Dependencies
 
@@ -42,24 +45,26 @@ If you have this situation, there are some important things to remember:
 
 Example:
 
-    class DependsByCtor
-    {
-      public DependsByCtor(DependsByProp dependency) { }
-    }
-    
-    class DependsByProp
-    {
-      public DependsByCtor Dependency { get; set; }
-    }
-    
-    // ...
-    
-    var cb = new ContainerBuilder();
-    cb.RegisterType<DependsByCtor>()
-      .InstancePerLifetimeScope();
-    cb.RegisterType<DependsByProperty>()
-      .InstancePerLifetimeScope()
-      .PropertiesAutowired(PropertyWiringOptions.AllowCircularDependencies);
+```csharp
+class DependsByCtor
+{
+  public DependsByCtor(DependsByProp dependency) { }
+}
+
+class DependsByProp
+{
+  public DependsByCtor Dependency { get; set; }
+}
+
+// ...
+
+var cb = new ContainerBuilder();
+cb.RegisterType<DependsByCtor>()
+  .InstancePerLifetimeScope();
+cb.RegisterType<DependsByProperty>()
+  .InstancePerLifetimeScope()
+  .PropertiesAutowired(PropertyWiringOptions.AllowCircularDependencies);
+```
 
 # Constructor/Constructor Dependencies
 
