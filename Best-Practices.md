@@ -2,31 +2,35 @@
 
 The best place to get advice on using Autofac is the discussion group. The suggestions below may help in some applications.
 
-<wiki:toc max_depth="1" />
-
 # Always Resolve Dependencies from Nested Lifetimes
 
-Autofac is designed to [[Deterministic Disposal|track and dispose of resources]] for you. To ensure this happens, make sure that long-running applications are partitioned into units of work (requests or transactions) that each resolve instances through their own lifetime scope. The `RequestLifetime` in the [[Asp Net Integration|ASP.NET Integration]] is an example of this technique.
+Autofac is designed to [[track and dispose of resources|Deterministic Disposal]] for you. To ensure this happens, make sure that long-running applications are partitioned into units of work (requests or transactions) that each resolve instances through their own lifetime scope. The `RequestLifetime` in the [[ASP.NET Integration|Asp Net Integration]] is an example of this technique.
 
 # Structure Configuration using Modules
 
-Modules give structure to container configuration and allow deployment-time settings to be injected. See [[Structuring With Modules|this page for details.]]
+Modules give structure to container configuration and allow deployment-time settings to be injected. See [[this page for details|Structuring With Modules]].
 
 # Use As() instead of Casting in Delegate Registrations
 
 Autofac infers implementation type from the expressions you use to register components:
 
-    builder.Register(c => new Foo()).As<IFoo>();
+```csharp
+builder.Register(c => new Foo()).As<IFoo>();
+```
 
 ...makes the type `Foo` the `LimitType` of the component, where it can be inspected and used by extensions, while the equivalent:
 
-    // Works, but avoid this
-    builder.Register(c => (IFoo)new Foo());
+```csharp
+// Works, but avoid this
+builder.Register(c => (IFoo)new Foo());
+```
 
 or:
 
-    // Works, but avoid this
-    builder.Register<IFoo>(c => new Foo());
+```csharp
+// Works, but avoid this
+builder.Register<IFoo>(c => new Foo());
+```
 
 ...do not.
 
@@ -40,7 +44,7 @@ Giving components access to the container, storing it in a public static propert
 
 If components have a dependency on the container, look at how they're using the container to retrieve services, and add those services to the component's (dependency injected) constructor arguments instead.
 
-Use [[Relationship Types|relationship types]] for components that need to instantiate other components or interact with the container in more advanced ways.
+Use [[relationship types]] for components that need to instantiate other components or interact with the container in more advanced ways.
 
 # Register Components from Least to Most Specific
 
