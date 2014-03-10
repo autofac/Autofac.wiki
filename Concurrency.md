@@ -18,18 +18,22 @@ To reduce locking overhead, each Resolve operation takes place in a 'context' th
 
 Avoid component registrations that store the context:
 
-    // THIS IS BROKEN - DON'T DO IT
-    builder.Register(c => new MyComponent(c));
+```csharp
+// THIS IS BROKEN - DON'T DO IT
+builder.Register(c => new MyComponent(c));
+```
 
 In the above example, the "c" `IComponentContext` parameter is being provided to !MyComponent (which takes `IComponent` as a dependency).  This code is incorrect because the temporary "c" parameter will be reused.
 
 Instead resolve `IComponentContext` from "c" to access the non-temporary context:
 
-    builder.Register(c =>
-    {
-      IContext threadSpecificContext = c.Resolve<IComponentContext>(); // access real context.
-      return new MyComponent(threadSpecificContext);
-    }
+```csharp
+builder.Register(c =>
+{
+  IContext threadSpecificContext = c.Resolve<IComponentContext>(); // access real context.
+  return new MyComponent(threadSpecificContext);
+}
+```
 
 Take care also not to initialize components with closures over the "c" parameter, as any reuse of "c" will cause issues.
 
