@@ -26,18 +26,17 @@ The Silverlight and .NET 3.5 versions of Autofac **still require the VS2010 tool
 
 The *!BuildFramework* parameter selects the target framework:
 
-<table>
-  <tr><td>**!BuildFramework Value**</td><td>**Target Framework**</td><td>**Notes**</td></tr>
-  <tr><td>*none*</td><td>.NET 4.0</td><td></td></tr>
-  <tr><td>NET35</td><td>.NET 3.5</td><td>Generates help file, see note below</td></tr>
-</table>
-|| SL4 || Silverlight 4 || Not fully tested || 
-|| SL3 || Silverlight 3 || ||
-|| SL2 || Silverlight 2 || No longer officially supported ||
+|BuildFramework Value|Target Framework|Notes|
+|--------------------|----------------|-----|
+|*none*|.NET 4.0|
+|NET35|.NET 3.5|Generates help file, see note below|
+| SL4 | Silverlight 4 | Not fully tested | 
+| SL3 | Silverlight 3 | |
+| SL2 | Silverlight 2 | No longer officially supported |
 
 For example, to build against .NET 3.5 run:
 
-        msbuild Autofac.build /T:Release /P:Version=2.3.4.567 /P:BuildFramework=NET35
+    msbuild Autofac.build /T:Release /P:Version=2.3.4.567 /P:BuildFramework=NET35
 
 The .NET 3.5 target requires [Microsoft Sandcastle](http://sandcastle.codeplex.com).
 
@@ -45,4 +44,4 @@ The Windows Phone 7 builds require the [.NET Portable Class Library tools](http:
 
 **To build NET35 without generating Help files** select targets manually:
 
-        msbuild Autofac.build /T:Clean;_Version;Build;Test /P:Version=2.3.4.567 /P:BuildFramework=NET35
+    msbuild Autofac.build /T:Clean;_Version;Build;Test /P:Version=2.3.4.567 /P:BuildFramework=NET35
