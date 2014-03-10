@@ -10,7 +10,9 @@ Autofac automatically chooses the constructor with the **most parameters that ar
 
 To select a different constructor, specify it when the component is registered:
 
-    builder.RegisterType(typeof(MyFoo)).UsingConstructor(typeof(int));
+```csharp
+builder.RegisterType(typeof(MyFoo)).UsingConstructor(typeof(int));
+```
 
 This example will use the `MyFoo(int)` constructor regardless of the other constructors that are available.
 
@@ -22,10 +24,12 @@ There are two ways that additional constructor arguments can be provided - at re
 
 Use the `WithParameters()` method to associate parameters with a component that will be used every time the component is created:
 
-    builder.RegisterType<MyFoo>()
-      .WithParameters(
-        new NamedParameter("message", "Hello!"),
-        new NamedParameter("meaning", 42));
+```csharp
+builder.RegisterType<MyFoo>()
+  .WithParameters(
+    new NamedParameter("message", "Hello!"),
+    new NamedParameter("meaning", 42));
+```
 
 ## At Resolve
 
@@ -41,10 +45,14 @@ Parameters provided at registration will override any possible service matches t
 
 By far the greatest use for Autowiring is cutting down on repetitive configuration. Wherever there are many similar components to register, Autowiring can be used with [[Scanning|scanning]]:
 
-    var builder = new ContainerBuilder();
-    builder.RegisterAssemblyTypes(Assembly.Load("Commands"))
-        .As<ICommand>();
+```csharp
+var builder = new ContainerBuilder();
+builder.RegisterAssemblyTypes(Assembly.Load("Commands"))
+    .As<ICommand>();
+```
 
 This doesn't preclude you from subsequently overriding one of these registrations to meet special requirements or improve performance:
 
-    builder.Register(c => new HelpCommand(Settings.HelpFile));
+```csharp
+builder.Register(c => new HelpCommand(Settings.HelpFile));
+```
