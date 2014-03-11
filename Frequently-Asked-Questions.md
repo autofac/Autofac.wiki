@@ -2,17 +2,17 @@
 
 # Autofac Usage
 
-- [[Property Injection|How can I inject dependencies in properties?]]
-- [[Circular Dependencies|How are circular dependencies handled?]]
-- [[Method Injection|How can I inject dependencies by executing methods?]]
-- [[Thread Scoping|Can I scope components to a thread?]]
-- [[Collections|How can I retrieve more than one component for the same service?]]
-- [[Lifetime Events|How do I execute code when a component is resolved?]]
-- [[Lifetime Events|What is the difference between Activating/OnActivating and Activated/OnActivated?]]
-- [[Resolve Parameters|How do I provide parameters to Resolve()?]]
-- [[Adapters And Decorators|How do I decorate instances?]]
-- [[Integration|Which libraries and application types does Autofac integrate with?]]
-- [[Improving Performance|How can I tune performance?]]
+- [[How can I inject dependencies in properties?|Property Injection]]
+- [[How are circular dependencies handled?|Circular Dependencies]]
+- [[How can I inject dependencies by executing methods?|Method Injection]]
+- [[Can I scope components to a thread?|Thread Scoping]]
+- [[How can I retrieve more than one component for the same service?|Collections]]
+- [[How do I execute code when a component is resolved?|Lifetime Events]]
+- [[What is the difference between Activating/OnActivating and Activated/OnActivated?|Lifetime Events]]
+- [[How do I provide parameters to Resolve()?|Resolve Parameters]]
+- [[How do I decorate instances?|Adapters And Decorators]]
+- [[Which libraries and application types does Autofac integrate with?|Integration]]
+- [[How can I tune performance?|Improving Performance]]
 
 # Common Issues
 
