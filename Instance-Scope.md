@@ -12,50 +12,62 @@ Also called 'transient' or 'factory' in other containers. Using per-dependency s
 
 **This is the default** if no other option is specified.
 
-    // This...
-    builder.RegisterType<X>();
-    
-    // ...is the same as this:
-    builder.RegisterType<X>().InstancePerDependency();
+```csharp
+// This...
+builder.RegisterType<X>();
+
+// ...is the same as this:
+builder.RegisterType<X>().InstancePerDependency();
+```
 
 # Single Instance
 
 This is also known as 'singleton.' Using single instance scope, one instance is returned from all requests in the parent and all nested containers.
 
-    builder.RegisterType<X>().SingleInstance();
+```csharp
+builder.RegisterType<X>().SingleInstance();
+```
 
 # Per Lifetime Scope
 
-This scope applies to nested lifetimes. A component with per-lifetime scope will have at most a single instance per [[Deterministic Disposal|nested lifetime scope]].
+This scope applies to nested lifetimes. A component with per-lifetime scope will have at most a single instance per [[nested lifetime scope|Deterministic Disposal]].
 
 This is useful for objects specific to a single unit of work that may need to nest additional logical units of work. Each nested lifetime scope will get a new instance of the registered dependency.
 
-    builder.RegisterType<X>().InstancePerLifetimeScope();
+```csharp
+builder.RegisterType<X>().InstancePerLifetimeScope();
+```
 
 # Per Matching Lifetime Scope
 
 Similar to the 'Per Lifetime Scope' concept, but allows more precise control over instance sharing.
 
-When you create a nested lifetime scope, you have the ability to "tag" or "name" the scope. A component with per-lifetime scope will have at most a single instance per [[Deterministic Disposal|nested lifetime scope]] that matches a given name. This allows you to create a sort of "scoped singleton" where other nested lifetime scopes can share an instance of a component without declaring a global shared instance.
+When you create a nested lifetime scope, you have the ability to "tag" or "name" the scope. A component with per-lifetime scope will have at most a single instance per [[nested lifetime scope|Deterministic Disposal]] that matches a given name. This allows you to create a sort of "scoped singleton" where other nested lifetime scopes can share an instance of a component without declaring a global shared instance.
 
 This is useful for objects specific to a single unit of work, e.g. an HTTP request, as a nested lifetime can be created per unit of work. If a nested lifetime is created per HTTP request, then any component with per-lifetime scope will have an instance per HTTP request.
 
-The [[Asp Net Integration|ASP.NET web forms]], [ASP.NET MVC](MvcIntegration3), and [[Wcf Integration|WCF]] integrations use this mechanism to support per-request scope semantics.
+The [[ASP.NET web forms|Asp Net Integration]], [[ASP.NET MVC|Mvc Integration3]], and [[WCF|Wcf Integration]] integrations use this mechanism to support per-request scope semantics.
 
 In most applications, only one level of container nesting will be sufficient for representing the scope of units of work. If more levels of nesting are required (e.g. something like global->request->transaction) components can be configured to be shared at a particular level in the hierarchy using tags.
 
-    builder.RegisterType<X>().InstancePerMatchingLifetimeScope(MyContextHierarchy.UserSession);
+```csharp
+builder.RegisterType<X>().InstancePerMatchingLifetimeScope(MyContextHierarchy.UserSession);
+```
 
 The supplied tag value is associated with a lifetime scope:
 
-    var userSessionLifetime = container.BeginLifetimeScope();
-    userSessionLifetime.Tag = MyContextHierarchy.UserSession;
+```csharp
+var userSessionLifetime = container.BeginLifetimeScope();
+userSessionLifetime.Tag = MyContextHierarchy.UserSession;
+```
 
 # Per Owned
 
 The `Owned<T>` type creates new nested lifetime scopes. It is possible to scope dependencies to the owned instance using the InstancePerOwned lifetime scope.
 
-    builder.RegisterType<MessageHandler>();
-    builder.RegisterType<ServiceForHandler>().InstancePerOwned<MessageHandler>();
+```csharp
+builder.RegisterType<MessageHandler>();
+builder.RegisterType<ServiceForHandler>().InstancePerOwned<MessageHandler>();
+```
 
 In the example about the `ServiceForHandler` service will be scoped to the lifetime of the owned `MessageHandler` instance.
