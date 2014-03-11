@@ -22,7 +22,7 @@ In an application itself exposing services, the service implementers generally f
 
 Desktop applications are more diverse, and the right choice may be based around a workflow or service layer role, or else some user interface unit such as a dialog.
 
-Once you've identified which objects are going to be created directly from the container, you need to build or configure an [[Integration|integration]] that will let your application request those components from the container.
+Once you've identified which objects are going to be created directly from the container, you need to build or configure an [[ntegration]] that will let your application request those components from the container.
 
 # Useful Techniques
 
@@ -32,13 +32,17 @@ In its traditional form, usually an antipattern. Using singletons through global
 
 Wrapping up a singleton is straightforward:
 
-    builder.Register(MySingleton.Instance);
+```csharp
+builder.Register(MySingleton.Instance);
+```
 
 Injected components can now depend on the `MySingleton` type through constructor parameters or properties.
 
 The example above will dispose `MySingleton.Instance` if necessary when the container is disposed. If your singleton implementation already manages disposal, you might make the following adjustment:
 
-    builder.Register(MySingleton.Instance).ExternallyOwned();
+```csharp
+builder.Register(MySingleton.Instance).ExternallyOwned();
+```
 
 ### Lazy Singletons
 
@@ -48,57 +52,73 @@ The downside however is that if the singleton is lazily instantiated then the ac
 
 In these cases, expressions to the rescue! (Surprise surprise!)
 
-    builder.Register(c => MySingleton.Instance);
+```csharp
+builder.Register(c => MySingleton.Instance);
+```
 
 ## Hide Factory Method
 
 Factory methods can be cool but quite often they're exposed through static methods. To avoid this use a delegate registration:
 
-    builder.Register(c => MyFactory.CreateProduct()).FactoryScoped();
+```csharp
+builder.Register(c => MyFactory.CreateProduct()).FactoryScoped();
+```
 
 Factory methods quite often require parameters. These can be passed through with the `ActivationParameters` to the factory method:
 
-    builder.Register((c, p) => MyFactory.CreateProduct(p.Named<int>("size"))).FactoryScoped();
+```csharp
+builder.Register((c, p) => MyFactory.CreateProduct(p.Named<int>("size"))).FactoryScoped();
+```
 
 This is problematic for autowired components but the problem can be addressed using expressions:
 
-    builder.Register(c => new NeedsProduct(c.Resolve<Product>(new NamedParameter("size", 10))));
+```csharp
+builder.Register(c => new NeedsProduct(c.Resolve<Product>(new NamedParameter("size", 10))));
+```
 
-Alternatively, if your injected components need to create the product directly (rather than have the product injected) check out [[Delegate Factories|generated factories.]]
+Alternatively, if your injected components need to create the product directly (rather than have the product injected) check out [[generated factories|Delegate Factories]].
 
 ## Adapt Static Class
 
 Sometimes an application will group related functionality into a class of static functions:
 
-    static class IdGenerator
-    {
-      static int _next = 0;
-      public static int GetNext()
-      {
-        return ++_next;
-      }
-    }
+```csharp
+static class IdGenerator
+{
+  static int _next = 0;
+  public static int GetNext()
+  {
+    return ++_next;
+  }
+}
+```
 
 This kind of design usually has no place in an application created using dependency injection. Instead, create an interface that provides the same functionality:
 
-    interface IIdGenerator
-    {
-      int GetNext();
-    }
+```csharp
+interface IIdGenerator
+{
+  int GetNext();
+}
+```
 
 And an implementing adapter class that uses the static methods:
 
-    class IdGeneratorAdapter : IdGenerator
-    {
-      public int GetNext()
-      {
-        return IdGenerator.GetNext();
-      }
-    }
+```csharp
+class IdGeneratorAdapter : IdGenerator
+{
+  public int GetNext()
+  {
+    return IdGenerator.GetNext();
+  }
+}
+```
 
 You can now register your adapter with the container, so that your dependency-injected components can be free of the static dependency upon `IdGenerator`.
 
-    builder.Register<IdGeneratorAdapter>().As<IdGenerator>();
+```csharp
+builder.Register<IdGeneratorAdapter>().As<IdGenerator>();
+```
 
 This simple example is somewhat trivial - however in applications that make heavy use of static methods it can provide a smooth migration path to a more loosely-coupled design.
 
@@ -108,13 +128,15 @@ Note also that there doesn't need to be a 1-1 correspondence between adapter cla
 
 If you can freely change the existing parts of the application, you might consider the opposite approach: move all of the functionality from the static methods into new service objects, then make the static methods access the IoC container to get their implementation:
 
-    static class IdGenerator
-    {
-      public static int GetNext()
-      {
-        return ApplicationContainer.Instance.Resolve<IIdGenerator>().GetNext();
-      }
-    }
+```csharp
+static class IdGenerator
+{
+  public static int GetNext()
+  {
+    return ApplicationContainer.Instance.Resolve<IIdGenerator>().GetNext();
+  }
+}
+```
 
 This design is more appealing because it keeps more of the code in the 'new' components. For sufficiently complex applications though this can become quite a bit of work.
 
