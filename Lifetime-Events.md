@@ -6,8 +6,10 @@ Autofac exposes events that can be hooked at various stages in instance lifecycl
 
 These are subscribed to during component registration (or alternatively by attaching to the `IComponentRegistration` interface.
 
-    builder.RegisterType<Listener>()
+```csharp
+builder.RegisterType<Listener>()
        .OnActivated(e => e.Instance.StartListening());
+```
 
 ##OnActivating
 
@@ -20,15 +22,19 @@ Called before a component is used. Here you can:
 In some cases, such as with `RegisterType`, the concrete type registered
 is used for type resolution and used by `ActivatingEventArgs`. For example, the following will fail with a class cast exception:
 
-    builder.RegisterType<TConcrete>() // FAILS: will throw at cast of TInterfaceSubclass
-           .As<TInterface>()          // to type TConcrete
-           .OnActivating(e => e.ReplaceInstance(new TInterfaceSubclass()));
+```csharp
+builder.RegisterType<TConcrete>() // FAILS: will throw at cast of TInterfaceSubclass
+       .As<TInterface>()          // to type TConcrete
+       .OnActivating(e => e.ReplaceInstance(new TInterfaceSubclass()));
+```
 
 A simple workaround is to do the registration in two steps:
 
-    builder.RegisterType<TConcrete>().AsSelf();
-    builder.Register<TInterface>(c => c.Resolve<TConcrete>())
-           .OnActivating(e => e.ReplaceInstance(new TInterfaceSubclass()));
+```csharp
+builder.RegisterType<TConcrete>().AsSelf();
+builder.Register<TInterface>(c => c.Resolve<TConcrete>())
+       .OnActivating(e => e.ReplaceInstance(new TInterfaceSubclass()));
+```
 
 ##OnActivated
 
