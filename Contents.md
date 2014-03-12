@@ -52,7 +52,7 @@
     - [[Attribute Metadata|Attribute Metadata]]
         - [[Release Notes|Attribute Metadata Release Notes]]
     - [[Log4Net|Log4 Net Integration]]
-    - [[FakeItEasy Auto Faking|Fake It Easy]]
+    - [[FakeItEasy Auto Faking|FakeItEasy]]
     - [[Moq Auto Mocking|Moq Integration]]
         - [[Release Notes|Moq Auto Mocking Release Notes]]
     - [[Common Service Locator Implementation|Common Service Locator]]
