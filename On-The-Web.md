@@ -1,7 +1,5 @@
 Articles demonstrating Autofac usage from around the 'net.
 
-# Articles
-
 - [Nick's Blog](http://nblumhardt.com)
 - [Rinat's Autofac Index](http://rabdullin.com/projects/autofac/)
 - [Autofac and Spring.NET @ Justin Rudd’s Drivel](http://justinrudd.wordpress.com/2008/03/16/autofac-and-springnet/)
