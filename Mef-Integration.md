@@ -14,13 +14,17 @@ The Autofac/MEF integration allows MEF catalogs to be registered with the `Conta
 
 First, the `Autofac.Integration.Mef` namespace must be included:
 
-    using Autofac.Integration.Mef; 
+```csharp
+using Autofac.Integration.Mef; 
+```
 
 Catalogs containing extensions are registered with the `RegisterCatalog()` method:
 
-    var builder = new ContainerBuilder();
-    var catalog = new DirectoryCatalog("C\MyExtensions");
-    builder.RegisterComposablePartCatalog(catalog);
+```csharp
+var builder = new ContainerBuilder();
+var catalog = new DirectoryCatalog("C\MyExtensions");
+builder.RegisterComposablePartCatalog(catalog);
+```
 
 All MEF catalog types are supported:
 
@@ -30,15 +34,17 @@ All MEF catalog types are supported:
 
 Once MEF catalogs are registered, exports within them can be resolved through the Autofac container or by injection into other components:
 
-    [Export(typeof(IFoo))]
-    public class Foo : IFoo { }
-    
-    // ...
-    
-    var fooCatalog = new TypeCatalog(typeof(Foo));
-    builder.RegisterComposablePartCatalog(fooCatalog);
-    var container = builder.Build();
-    var foo = container.Resolve<IFoo>();
+```csharp
+[Export(typeof(IFoo))]
+public class Foo : IFoo { }
+
+// ...
+
+var fooCatalog = new TypeCatalog(typeof(Foo));
+builder.RegisterComposablePartCatalog(fooCatalog);
+var container = builder.Build();
+var foo = container.Resolve<IFoo>();
+```
 
 # Providing Autofac Components to MEF Extensions
 
@@ -46,5 +52,7 @@ Autofac components aren't automatically available for MEF extensions to import.
 
 To provide an Autofac component to MEF, the `Exported()` method must be used:
 
-    builder.RegisterType<Foo>()
-      .Exported(x => x.As<IFoo>().WithMetadata("Bar", 42));
+```csharp
+builder.RegisterType<Foo>()
+       .Exported(x => x.As<IFoo>().WithMetadata("Bar", 42));
+```
