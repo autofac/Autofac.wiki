@@ -15,7 +15,7 @@ Through the Autofac.Extras packages, there is additional support for integration
 - [Castle DynamicProxy 2](DynamicProxy2)
 - [[Moq|Moq Integration]]
 - [NHibernate](NHibernate)
-- [[FakeItEasy|Fake It Easy]]
+- [[FakeItEasy|FakeItEasy]]
 - [Log4Net](Log4NetIntegration)
 - [[Aggregate Services|Aggregate Service]]
 - [[Attributed Metadata|Attribute Metadata]]
