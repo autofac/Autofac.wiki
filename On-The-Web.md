@@ -1,4 +1,4 @@
-# Articles demonstrating Autofac usage from around the 'net.
+Articles demonstrating Autofac usage from around the 'net.
 
 # Articles
 
@@ -11,6 +11,5 @@
 - [Introductory Article @ CodeProject](http://www.codeproject.com/KB/architecture/di-with-autofac.aspx)
 - [Simple Benchmarks @ Coding Instinct](http://www.codinginstinct.com/2008/05/ioc-container-benchmark-rerevisted.html)
 - [Autofac Integration with NHibernate](http://chadly.net/post/2009/05/28/Dependency-Injection-with-NHibernate-and-Autofac.aspx)
-- ...
 
 Please post on the forum if you've got links to add to this list. Many thanks to the authors who've done their bit to get Autofac out into the world!
