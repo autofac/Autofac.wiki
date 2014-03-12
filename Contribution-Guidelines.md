@@ -1,16 +1,22 @@
-# Guidelines for submitting contributions to Autofac
-
 # Introduction
 
 Contributions to Autofac, whether new features or bug fixes, are deeply appreciated and benefit the whole user community.
 
 The following guidelines help ensure the smooth running of the project, and keep a consistent standard across the codebase. They are guidelines only - should you feel a need to deviate from them it is probably for a good reason - but please adhere to them as closely as possible.
 
+# Making Contributions
+
+If you'd like to contribute code or documentation to Autofac, we welcome pull requests and patches. [Questions and suggestions are welcome on the newsgroup.](https://groups.google.com/forum/#!forum/autofac)
+
+Some suggestions for non-code contributions [are provided here](http://kozmic.net/2009/09/06/how-to-contribute-to-open-source-without-writing-a-single-again/).
+
+**Your contributions must be your own work and licensed under the same terms as Autofac.**
+
 # Process
 
 ## Suggest a Feature
 
-If you have an idea for an Autofac feature, **the first place to suggest it is on the discussion forum**. This is a Google Group accessible by email (autofac@googlegroups.com) or from the web at http://groups.google.com/group/autofac.
+If you have an idea for an Autofac feature, [**the first place to suggest it is on the discussion forum**](https://groups.google.com/forum/#!forum/autofac).
 
 Providing code, either via your blog or another distribution outlet, is a great way to get feedback and support from the broader Autofac community. Consider this if it is a possibility, even if it requires core changes. Distributing a modified Autofac.dll as a proof-of-concept is encouraged.
 
@@ -113,3 +119,32 @@ If your contribution is accepted to Autofac.Extras it is unlikely that the rest 
 
 If you are doing some renaming or major changes to the wiki, it's easier to check it out and work in a text editor sometimes than it is to do things through the GUI. The location of the wiki source in GitHub is:
 https://github.com/autofac/Autofac.wiki.git
+
+# Contributors
+
+Contributions have been accepted from:
+
+- Nicholas Blumhardt - original version
+- Rinat Abdullin - many enhancements
+- Petar Andrijasevic - WCF integration
+- Daniel Cazzulino - WCF integration enhancements
+- Slava Ivanyuk - Moq integration (now part of [Moq Contrib](http://moq-contrib.googlecode.com))
+- Craig G. Wilson - additional Resolve() overloads
+- C J Berg - perf improvements
+- Chad Lee - NHibernate Integration
+- Peter Lillevold - generated factories improvements
+- Tyson Stolarski - Silverlight port
+- Vijay Santhanam - Documentation updates
+- Jonathan S. Oliver - resolve bug fix
+- Carl Hörberg - various
+- Alex Ilyin - bug fixes
+- Alex Meyer-Gleaves - scanning improvements
+- Mark Crowley - WCF integration improvements
+- [Travis Illig](http://www.paraesthesia.com/) - multitenant support
+- Steve Hebert - AutofacContrib.Attributed project for metadata discovery
+- ...many others
+
+
+This isn't a complete list, if you're missing please add your name or email the project owners.
+
+Mention also has to be made of the many wonderful people who have worked in this field and shared their ideas and insights.
