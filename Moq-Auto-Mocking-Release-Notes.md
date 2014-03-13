@@ -4,7 +4,7 @@
 
 ## Changes
 
-- Resolved [issue 458](https://github.com/autofac/Autofac/issues#issue/458): Upgraded Autofac.Moq.Extras to Moq 4.1.1309.1617.
+- Resolved [issue 458](../issues/458): Upgraded Autofac.Moq.Extras to Moq 4.1.1309.1617.
 
 # 3.0.0
 
