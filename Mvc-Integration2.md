@@ -1,4 +1,4 @@
-# Autofac.Integration.Mvc provides an IControllerFactory implementation for System.Web.Mvc version 2.
+<# Autofac.Integration.Mvc provides an IControllerFactory implementation for System.Web.Mvc version 2.
 
 # Important
 
@@ -10,18 +10,20 @@ If you would like to use Autofac 2.4+ with ASP.NET MVC, there is an updated Auto
 
 **Note**, the latest Autofac.Mvc2 package requires assembly binding redirects for the older MVC integration DLL bind to the newer Autofac version. The following section needs to be added to App.config or Web.config (substituting 2.4.3.700 for the most recent Autofac version):
 
-    <runtime>
-      <assemblyBinding xmlns="urn:schemas-microsoft-com:asm.v1">
-        <dependentAssembly>
-          <assemblyIdentity name="Autofac" publicKeyToken="17863af14b0044da" />
-          <bindingRedirect oldVersion="2.3.2.632" newVersion="2.4.3.700" />
-        </dependentAssembly>
-        <dependentAssembly>
-          <assemblyIdentity name="Autofac.Integration.Web" publicKeyToken="17863af14b0044da" />
-          <bindingRedirect oldVersion="2.3.2.632" newVersion="2.4.3.700" />
-        </dependentAssembly>
-      </assemblyBinding>
-    </runtime>
+```xml
+<runtime>
+  <assemblyBinding xmlns="urn:schemas-microsoft-com:asm.v1">
+    <dependentAssembly>
+      <assemblyIdentity name="Autofac" publicKeyToken="17863af14b0044da" />
+      <bindingRedirect oldVersion="2.3.2.632" newVersion="2.4.3.700" />
+    </dependentAssembly>
+    <dependentAssembly>
+      <assemblyIdentity name="Autofac.Integration.Web" publicKeyToken="17863af14b0044da" />
+      <bindingRedirect oldVersion="2.3.2.632" newVersion="2.4.3.700" />
+    </dependentAssembly>
+  </assemblyBinding>
+</runtime>
+```
 
 # Getting ASP.NET MVC
 
@@ -37,25 +39,25 @@ Integration into ASP.NET MVC projects and general usage - resolving dependencies
 
 # Project Integration
 
-The way that Autofac integrates with ASP.NET MVC is through a combination of [http://msdn.microsoft.com/en-us/library/system.web.ihttpmodule.aspx IHttpModule](MvcIntegration3]) implementations (for component lifetime management) and a custom controller factory (for injecting dependencies into MVC controllers).
+The way that Autofac integrates with ASP.NET MVC is through a combination of [IHttpModule ](http://msdn.microsoft.com/en-us/library/system.web.ihttpmodule.aspx) implementations (for component lifetime management) and a custom controller factory (for injecting dependencies into MVC controllers).
 
-**Integrating with ASP.NET MVC means performing all of the [standard ASP.NET application integration steps](AspNetIntegration#Standard_Integration) and then performing some specific additional steps.**
+**Integrating with ASP.NET MVC means performing all of the [standard ASP.NET application integration steps](Asp-Net-Integration#Standard_Integration) and then performing some specific additional steps.**
 
-- [Perform standard ASP.NET integration](AspNetIntegration#Standard_Integration).
-- [Reference Autofac assemblies.](AspNetIntegration#Reference_Assemblies)
-- [Add Autofac web modules to Web.config.](AspNetIntegration#Add_Modules_to_Web.config)
-- [Implement IContainerProviderAccessor in Global.asax.](AspNetIntegration#Implement_IContainerProviderAccessor_in_Global.asax)
-- [Register your MVC controllers with Autofac.](MvcIntegration2#Register_Controllers)
-- [Register your model binders with Autofac.](MvcIntegration2#Register_Model_Binders)
-- [Set the MVC controller factory.](MvcIntegration2#Set_the_Controller_Factory)
+- [Perform standard ASP.NET integration](Asp-Net-Integration#Standard_Integration).
+- [Reference Autofac assemblies.](Asp-Net-Integration#Reference_Assemblies)
+- [Add Autofac web modules to Web.config.](Asp-Net-Integration#Add_Modules_to_Web.config)
+- [Implement IContainerProviderAccessor in Global.asax.](Asp-Net-Integration#Implement_IContainerProviderAccessor_in_Global.asax)
+- [Register your MVC controllers with Autofac.](Mvc-Integration2#register-controllers)
+- [Register your model binders with Autofac.](Mvc-Integration2#register-model-binders)
+- [Set the MVC controller factory.](Mvc-Integration2#set-the-controller-factory)
 
 ## Standard ASP.NET Integration
 
-Instructions for standard ASP.NET application integration can be found on the [[Asp Net Integration|ASP.NET Integration]] wiki page in the [Standard Integration](AspNetIntegration#Standard_Integration) section. Those steps are applicable for ASP.NET MVC as well:
+Instructions for standard ASP.NET application integration can be found on the [[Asp Net Integration|ASP.NET Integration]] wiki page in the [Standard Integration](Asp-Net-Integration#Standard_Integration) section. Those steps are applicable for ASP.NET MVC as well:
 
-- [Reference Autofac assemblies.](AspNetIntegration#Reference_Assemblies)
-- [Add Autofac web modules to Web.config.](AspNetIntegration#Add_Modules_to_Web.config)
-- [Implement IContainerProviderAccessor in Global.asax.](AspNetIntegration#Implement_IContainerProviderAccessor_in_Global.asax)
+- [Reference Autofac assemblies.](Asp-Net-Integration#Reference_Assemblies)
+- [Add Autofac web modules to Web.config.](Asp-Net-Integration#Add_Modules_to_Web.config)
+- [Implement IContainerProviderAccessor in Global.asax.](Asp-Net-Integration#Implement_IContainerProviderAccessor_in_Global.asax)
 
 ## Register Controllers
 
@@ -63,13 +65,17 @@ During application startup in Global.asax you need to register your application'
 
 You can do this manually...
 
-    var builder = new ContainerBuilder();
-    builder.RegisterType<HomeController>().HttpRequestScoped();
+```
+var builder = new ContainerBuilder();
+builder.RegisterType<HomeController>().HttpRequestScoped();
+```
 
 ...or you can use a provided extension method to register all the controllers in an assembly all at once:
 
-    var builder = new ContainerBuilder();
-    builder.RegisterControllers(Assembly.GetExecutingAssembly());
+```csharp
+var builder = new ContainerBuilder();
+builder.RegisterControllers(Assembly.GetExecutingAssembly());
+```
 
 Note that ASP.NET MVC requests controllers by their concrete types, so registering them `As<IController>()` is incorrect. Also, if you register controllers manually and choose to specify lifetimes, you must register them as `InstancePerDependency()` or `HttpRequestScoped()` - **ASP.NET MVC will throw an exception if you try to reuse a controller instance for multiple requests**.
 
@@ -77,21 +83,25 @@ Note that ASP.NET MVC requests controllers by their concrete types, so registeri
 
 Similar to controllers, model binders (classes that implement IModelBinder) can be registered in Global.asax. You can do this in one for an entire assembly:
 
-    var builder = new ContainerBuilder();
-    builder.RegisterModelBinders(Assembly.GetExecutingAssembly());
+```csharp
+var builder = new ContainerBuilder();
+builder.RegisterModelBinders(Assembly.GetExecutingAssembly());
+```
 
 Because the `RegisterModelBinders` extension method uses assembly scanning to add the model binders you need to specify what type(s) the `IModelBinder` class is to be registered for.
 
 This is done by using the `Autofac.Integration.Web.Mvc.ModelBinderTypeAttribute`, like so:
 
-    [ModelBinderType(typeof(string))]
-    public class StringBinder : IModelBinder
+```csharp
+[ModelBinderType(typeof(string))]
+public class StringBinder : IModelBinder
+{
+    public override object BindModel(ControllerContext controllerContext, ModelBindingContext bindingContext)
     {
-        public override object BindModel(ControllerContext controllerContext, ModelBindingContext bindingContext)
-        {
-            //do implementation here
-        }
+        //do implementation here
     }
+}
+```
 
 Multiple instances of the `ModelBinderTypeAttribute` can be added to a class if it is to be registered for multiple types.
 
@@ -99,44 +109,45 @@ Multiple instances of the `ModelBinderTypeAttribute` can be added to a class if 
 
 During application startup, after registering all of your dependencies and controllers, set the MVC controller factory to the Autofac controller factory. An example `Global.asax` implementation below shows this:
 
-    public class Global : HttpApplication, IContainerProviderAccessor
-    {
-      // Provider that holds the application container.
-      static IContainerProvider _containerProvider;
-    
-      // Instance property that will be used by Autofac HttpModules
-      // to resolve and inject dependencies.
-      public IContainerProvider ContainerProvider
-      {
-        get { return _containerProvider; }
-      }
-    
-      protected void Application_Start(object sender, EventArgs e)
-      {
-        // Build up your application container and register your dependencies.
-        var builder = new ContainerBuilder();
-        builder.RegisterType<SomeDependency>();
-        // ... continue registering dependencies and register your controllers...
-        builder.RegisterControllers(Assembly.GetExecutingAssembly());
-        // .. and you can register model binders
-        builder.RegisterModelBinders(Assembly.GetExecutingAssembly());
-    
-        // Once you're done registering things, set the container
-        // provider up with your registrations.
-        _containerProvider = new ContainerProvider(builder.Build());
-    
-        // Set the controller factory using the container provider.
-        ControllerBuilder.Current.SetControllerFactory(new AutofacControllerFactory(ContainerProvider));
-    
-        // Finish the rest of MVC standard setup like route registration.
-        RegisterRoutes(RouteTable.Routes);
-      }
-    
-      // ASP.NET standard route registration; see MVC documentation.
-      static void RegisterRoutes(RouteCollection routes) { }
-    }
+```csharp
+public class Global : HttpApplication, IContainerProviderAccessor
+{
+  // Provider that holds the application container.
+  static IContainerProvider _containerProvider;
 
+  // Instance property that will be used by Autofac HttpModules
+  // to resolve and inject dependencies.
+  public IContainerProvider ContainerProvider
+  {
+    get { return _containerProvider; }
+  }
+
+  protected void Application_Start(object sender, EventArgs e)
+  {
+    // Build up your application container and register your dependencies.
+    var builder = new ContainerBuilder();
+    builder.RegisterType<SomeDependency>();
+    // ... continue registering dependencies and register your controllers...
+    builder.RegisterControllers(Assembly.GetExecutingAssembly());
+    // .. and you can register model binders
+    builder.RegisterModelBinders(Assembly.GetExecutingAssembly());
+
+    // Once you're done registering things, set the container
+    // provider up with your registrations.
+    _containerProvider = new ContainerProvider(builder.Build());
+
+    // Set the controller factory using the container provider.
+    ControllerBuilder.Current.SetControllerFactory(new AutofacControllerFactory(ContainerProvider));
+
+    // Finish the rest of MVC standard setup like route registration.
+    RegisterRoutes(RouteTable.Routes);
+  }
+
+  // ASP.NET standard route registration; see MVC documentation.
+  static void RegisterRoutes(RouteCollection routes) { }
+}
+```
 
 ## An Example Implementation
 
-The source for this project contains a demo web application project called `Remember.Web` which uses Autofac2, MVC 2.0. It demonstrates many of the aspects of MVC Autofac is used to inject.
+The source for this project contains a demo web application project called [`Remember.Web`](https://github.com/autofac/Autofac/tree/master/Examples/Remember.Web) which uses Autofac2, MVC 2.0. It demonstrates many of the aspects of MVC Autofac is used to inject.
