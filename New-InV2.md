@@ -20,17 +20,21 @@ Most applications can now be built using the `Autofac` namespace only. New users
 
 Whereas previously the type/delegate/instance registration methods were all called `Register()`, these have now been given distinct names. Only delegates can be registered with the `Register()` method, other registration types are more explicit:
 
-    builder.Register(c => new Plane());
-    builder.Register<Car>();
-    builder.Register(new Boat());
+```csharp
+builder.Register(c => new Plane());
+builder.Register<Car>();
+builder.Register(new Boat());
+```
 
 Becomes:
 
-    builder.Register(c => new Plane()); // Unchanged
-    builder.RegisterType<Car>();
-    builder.RegisterInstance(new Boat());
+```csharp
+builder.Register(c => new Plane()); // Unchanged
+builder.RegisterType<Car>();
+builder.RegisterInstance(new Boat());
+```
 
-This change makes the available functionality easier to find in !IntelliSense(TM), as well as bringing consistency with other methods like `RegisterGeneric()`, `RegisterModule()` etc.
+This change makes the available functionality easier to find in IntelliSense(TM), as well as bringing consistency with other methods like `RegisterGeneric()`, `RegisterModule()` etc.
 
 ## Non-Shared ('Factory') Components by Default
 
@@ -40,19 +44,20 @@ The default lifetime in Autofac 1 is 'singleton'. In Autofac 2, components defau
 
 The names for lifetime/sharing configuration have been changed to reflect changes in the underlying architecture, and to remove common sources of confusion.
 
-<table>
-  <tr><td>**Old Autofac 1 Name**</td><td>**New Autofac 2 Name**</td><td>**Notes**</td></tr>
-  <tr><td>`SingletonScoped`</td><td>`SingleInstance`</td><td>Removes confusion with the Singleton pattern</td></tr>
-  <tr><td>`FactoryScoped`</td><td>`InstancePerDependency`</td><td>Removes confusion with the Factory pattern and other features</td></tr>
-  <tr><td>`ContainerScoped`</td><td>`InstancePerLifetimeScope`</td><td></td></tr>
-  <tr><td>`InContext`</td><td>`InstancePerMatchingLifetimeScope`</td><td></td></tr>
-</table>
+|Old Autofac 1 Name|New Autofac 2 Name|Notes|
+|------------------|------------------|-----|
+|`SingletonScoped`|`SingleInstance`|Removes confusion with the Singleton pattern|
+|`FactoryScoped`|`InstancePerDependency`|Removes confusion with the Factory pattern and other features|
+|`ContainerScoped`|`InstancePerLifetimeScope`|
+|`InContext`|`InstancePerMatchingLifetimeScope`|
 
 ## Strongly-typed Activation Events
 
 The `OnActivating` configuration method now has a strongly-typed parameter:
 
-    builder.RegisterType<Connection>().OnActivating(c => c.Open());
+```csharp
+builder.RegisterType<Connection>().OnActivating(c => c.Open());
+```
 
 ## Adding to an Existing Container
 
@@ -60,26 +65,30 @@ In Autofac 1.x registraitons can be added to an existing container with `Contain
 
 In Autofac 2, registrations are added when creating a new lifetime scope:
 
-    var container = ...
-    using (var lifetime = container.BeginLifetimeScope(builder =>
-    {
-       builder.RegisterType<X>();
-       builder.RegisterType<Y>();
-    }))
-    {
-       lifetime.Resolve<X>() //....
-    }
+```csharp
+var container = ...
+using (var lifetime = container.BeginLifetimeScope(builder =>
+{
+   builder.RegisterType<X>();
+   builder.RegisterType<Y>();
+}))
+{
+   lifetime.Resolve<X>() //....
+}
+```
 
 For changes to an existing container, use  `ContainerBuilder.Update()`:
 
-    var container = // something already built
-    
-    var updater = new ContainerBuilder();
-    updater.RegisterType<A>();
-    updater.Register(c => new B()).As<IB>();
-    
-    // Add the registrations to the container
-    updater.Update(container);
+```csharp
+var container = // something already built
+
+var updater = new ContainerBuilder();
+updater.RegisterType<A>();
+updater.Register(c => new B()).As<IB>();
+
+// Add the registrations to the container
+updater.Update(container);
+```
 
 Configuration this way is often much harder to follow than a simple "register then build" style, so again, use this feature only where necessary.
 
@@ -94,15 +103,19 @@ Autofac 2 is more explicit about the role of nesting in lifetime.
 
 Instead of creating nested containers with `CreateInnerContainer()`, as in:
 
-    using (var requestContainer = container.CreateInnerContainer())
-    {
-    }
+```csharp
+using (var requestContainer = container.CreateInnerContainer())
+{
+}
+```
 
 An `ILifetimeScope` object is now created using `BeginLifetimeScope()`:
 
-    using (var requestScope = container.BeginLifetimeScope())
-    {
-    }
+```csharp
+using (var requestScope = container.BeginLifetimeScope())
+{
+}
+```
 
 # Modules Included by Default
 
@@ -110,45 +123,53 @@ An `ILifetimeScope` object is now created using `BeginLifetimeScope()`:
 
 All instances supporting a particular service can be retrieved by resolving `IEnumerable<T>` as in:
 
-    builder.RegisterType<A1>().As<IA>();
-    builder.RegisterType<A2>().As<IA>();
-    
-    var container = builder.Build();
-    
-    // Contains an instance of both A1 and A2
-    Assert.AreEqual(2, container.Resolve<IEnumerable<IA>>().Count());
+```csharp
+builder.RegisterType<A1>().As<IA>();
+builder.RegisterType<A2>().As<IA>();
+
+var container = builder.Build();
+
+// Contains an instance of both A1 and A2
+Assert.AreEqual(2, container.Resolve<IEnumerable<IA>>().Count());
+```
 
 Types can use `IEnumerable<T>` to declare a dependency, and Autofac 2 will automatically provide all instances as above:
 
-    class UsesA
-    {
-      public UsesA(IEnumerable<IA> allAs) { }
-    }
+```csharp
+class UsesA
+{
+  public UsesA(IEnumerable<IA> allAs) { }
+}
+```
 
 ## Auto-Generated Factories
 
 When one component needs to dynamically create instances of another, it can take a dependency on a delegate that returns the type of component it requires:
 
-    class UsesServer
-    {
-      Func<IServerConnection> _connectionFactory;
-    
-      public UsesServer(Func<IServerConnection> connectionFactory)
-      {
-        _connectionFactory = connectionFactory;
-      }
-    
-      public void OnNewWork()
-      {
-        IServerConnection connection = _connectionFactory();
-        // ...
-      }
-    }
+```csharp
+class UsesServer
+{
+  Func<IServerConnection> _connectionFactory;
+
+  public UsesServer(Func<IServerConnection> connectionFactory)
+  {
+    _connectionFactory = connectionFactory;
+  }
+
+  public void OnNewWork()
+  {
+    IServerConnection connection = _connectionFactory();
+    // ...
+  }
+}
+```
 
 No explicit configuration is required to use this feature:
 
-    builder.RegisterType<FtpConnection>().As<IServerConnection>();
-    builder.RegisterType<UsesServer>();
+```csharp
+builder.RegisterType<FtpConnection>().As<IServerConnection>();
+builder.RegisterType<UsesServer>();
+```
 
 By registering `IServerConnection`, Autofac 2 will automatically inject delegates that return type `IServerConnection`.
 
@@ -172,11 +193,13 @@ Autofac 2 holds normal references. To opt out of this behaviour and mange dispos
 
 The `RegisterAssemblyTypes` method provides syntax for declaratively specifying how a set of types is registered:
 
-    Assembly controllers = // ...
-    
-    builder.RegisterAssemblyTypes(controllers)
-      .Where(t => t.IsAssignableTo(typeof(IController))
-      .Named(t => "controller-" + t.Name.ToLower());
+```csharp
+Assembly controllers = // ...
+
+builder.RegisterAssemblyTypes(controllers)
+  .Where(t => t.IsAssignableTo(typeof(IController))
+  .Named(t => "controller-" + t.Name.ToLower());
+```
 
 Other syntax elements for lifetime, ownership etc. are available through the same methods as for regular types.
 
@@ -186,15 +209,21 @@ An overloaded version of `As` allows types to be mapped to the services they pro
 
 Named services now require type information as well, and this must match in both the registration and resolution calls:
 
-    builder.RegisterType<Foo>().Named<IFoo>("foo");
+```csharp
+builder.RegisterType<Foo>().Named<IFoo>("foo");
+```
 
 matches:
 
-    container.Resolve<IFoo>("foo");
+```csharp
+container.Resolve<IFoo>("foo");
+```
 
 but not:
 
-    container.Resolve<IBar>("foo");
+```csharp
+container.Resolve<IBar>("foo");
+```
 
 This means that names can now be used with open generic registrations, among other things.
 
@@ -212,29 +241,28 @@ It is also a goal of Autofac 2 for the same core assembly (Autofac.dll) to run u
 
 **Element Names Changed**
 
-<table>
-  <tr><td>**Autofac 1.x Name**</td><td>**Autofac 2 Name**</td></tr>
-  <tr><td>`scope`</td><td>`instance-scope`</td></tr>
-  <tr><td>`ownership`</td><td>`instance-ownership`</td></tr>
-  <tr><td>`extendedProperties`</td><td>`metadata`</td></tr>
-  <tr><td>`extendedProperty`</td><td>`item`</td></tr>
-</table>
+|Autofac 1.x Name|Autofac 2 Name|
+|----------------|--------------|
+|`scope`|`instance-scope`|
+|`ownership`|`instance-ownership`|
+|`extendedProperties`|`metadata`|
+|`extendedProperty`|`item`|
+
 
 **Instance Scope Value Changes**
 
-<table>
-  <tr><td>**Autofac 1.x Name**</td><td>**Autofac 2 Name**</td></tr>
-  <tr><td>`factory`</td><td>`per-dependency`</td></tr>
-  <tr><td>`singleton`</td><td>`single-instance`</td></tr>
-  <tr><td>`container`</td><td>`per-lifetime-scope`</td></tr>
-</table>
+|Autofac 1.x Name|Autofac 2 Name|
+|----------------|--------------|
+|`factory`|`per-dependency`|
+|`singleton`|`single-instance`|
+|`container`|`per-lifetime-scope`|
+
 
 **Instance Ownership Value Changes**
 
-<table>
-  <tr><td>**Autofac 1.x Name**</td><td>**Autofac 2 Name**</td></tr>
-  <tr><td>`scope`</td><td>`lifetime-scope`</td></tr>
-</table>
+|Autofac 1.x Name|Autofac 2 Name|
+|----------------|--------------|
+|`scope`|`lifetime-scope`|
 
 **Property Injection Value Changes**
 
@@ -246,18 +274,22 @@ Autofac 1.4 and earlier 2.1 versions used `AutofacControllerModule` as a way of 
 
 In the Autofac 2.1 MVC integration, there is a new `ContainerBuilder` extension method called `RegisterControllers`.
 
-    var builder = new ContainerBuilder();
-    
-    // Was:
-    // builder.RegisterModule(new AutofacControllerModule(...))
-    builder.RegisterControllers(Assembly.GetExecutingAssembly());
-    
-    _containerProvider = new ContainerProvider(builder.Build());
-    ControllerBuilder.Current.SetControllerFactory(
-                    new AutofacControllerFactory(_containerProvider));
+```csharp
+var builder = new ContainerBuilder();
+
+// Was:
+// builder.RegisterModule(new AutofacControllerModule(...))
+builder.RegisterControllers(Assembly.GetExecutingAssembly());
+
+_containerProvider = new ContainerProvider(builder.Build());
+ControllerBuilder.Current.SetControllerFactory(
+                new AutofacControllerFactory(_containerProvider));
+```
 
 The reason for the switch is that `RegisterControllers` is a thin wrapper around the new assembly scanner, and supports the same syntax as the rest of Autofac’s registration methods:
 
-    builder.RegisterControllers(assembly)
-      .InjectProperties()
-      .OnActivated(e => Log.Information("Controller created: " + e.Instance));
+```csharp
+builder.RegisterControllers(assembly)
+  .InjectProperties()
+  .OnActivated(e => Log.Information("Controller created: " + e.Instance));
+```
