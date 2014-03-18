@@ -1,4 +1,4 @@
-<# Autofac.Integration.Mvc provides an IControllerFactory implementation for System.Web.Mvc version 2.
+# Autofac.Integration.Mvc provides an IControllerFactory implementation for System.Web.Mvc version 2.
 
 # Important
 
