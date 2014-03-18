@@ -236,7 +236,7 @@ If you were making use of the Model Binder injection from the previous integrati
 
 ### ExtensibleActionInvoker Breaking Changes
 
-If you were using the ExtensibleActionInvoker to perform property injection on filter attributes, you should now use the filter provider outlined in the [Filter Attribute Property Injection](filter-attribute-property-injection) section above instead. This feature had to be removed from the ExtensibleActionInvoker due to a [bug](http://code.google.com/p/autofac/issues/detail?id=311).
+If you were using the ExtensibleActionInvoker to perform property injection on filter attributes, you should now use the filter provider outlined in the [Filter Attribute Property Injection](#filter-attribute-property-injection) section above instead. This feature had to be removed from the ExtensibleActionInvoker due to a [bug](http://code.google.com/p/autofac/issues/detail?id=311).
 
 ## Example Implementation
 
