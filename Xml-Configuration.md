@@ -108,7 +108,7 @@ The following can be used as attributes on the `component` element (defaults are
 There are some features missing from the XML configuration syntax that are available through the programmatic API - for example registration of generics. Using modules is recommended in these cases.
 
 ## Registering Modules
-Configuring the container using components is very fine-grained and can get verbose quickly. Autofac has support for packaging components into [[Structuring With Modules|modules]] in order to encapsulate implementation while providing flexible configuration. 
+Configuring the container using components is very fine-grained and can get verbose quickly. Autofac has support for packaging components into [[Structuring With Modules]] in order to encapsulate implementation while providing flexible configuration. 
 
 ### `module` Attributes
 
