@@ -33,4 +33,4 @@ If `Person` is to be registered using an expression, the parameters can be acces
 
 # Delegate Factories
 
-Check out [[Delegate Factories|the delegate factory feature]] for a cleaner way to create components that require parameters.
+Check out [[Delegate Factories|Delegate-Factories]] for a cleaner way to create components that require parameters.
