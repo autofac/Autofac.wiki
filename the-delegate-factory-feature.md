@@ -1,1 +1,0 @@
-https://code.google.com/p/autofac/wiki/DelegateFactories
