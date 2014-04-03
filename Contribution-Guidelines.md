@@ -142,6 +142,7 @@ Contributions have been accepted from:
 - Mark Crowley - WCF integration improvements
 - [Travis Illig](http://www.paraesthesia.com/) - multitenant support
 - Steve Hebert - AutofacContrib.Attributed project for metadata discovery
+- [Ivan Ferić](http://www.netramble.com/) - ProxyGenerationOptions in Autofac.Extras.DynamicProxy2
 - ...many others
 
 
