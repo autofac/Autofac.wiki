@@ -4,7 +4,7 @@ Autofac has core integration for the following packages:
 - [[ASP.NET Web Forms|Asp Net Integration]]
 - [[ASP.NET MVC|Mvc Integration]]
 - [[ASP.NET Web API|Web Api Integration]]
-- [ASP.NET SignalR](SignalRIntegration)
+- [ASP.NET SignalR](SignalR Integration)
 - [[Windows Communication Foundation (WCF)|Wcf Integration]]
 - [[Managed Extensibility Framework (MEF)|Mef Integration]]
 
