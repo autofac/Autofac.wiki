@@ -158,7 +158,7 @@ Then in your page codebehind, create public get/set properties for the dependenc
 
 This same process of public property injection will work for user controls, too - just register the components at application startup and provide public get/set properties for the dependencies.
 
-It is important to note in the case of user controls that **properties will only be automatically injected if the control is created and added to the page's Controls collection by the !PreLoad step of the page request lifecycle**. Controls created dynamically either in code or through templates like the Repeater will not be visible at this point and [must have their dependencies manually resolved](WebFormsIntegration#Manual_Dependency_Resolution).
+It is important to note in the case of user controls that **properties will only be automatically injected if the control is created and added to the page's Controls collection by the !PreLoad step of the page request lifecycle**. Controls created dynamically either in code or through templates like the Repeater will not be visible at this point and [must have their dependencies manually resolved](Web-Forms-Integration#manual-dependency-resolution).
 
 ## Explicit Injection via Attributes
 
