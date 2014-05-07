@@ -1,8 +1,14 @@
-# A list of changes and bug fixes included in recent versions.
+A list of changes and bug fixes included in recent versions.
+
+# 3.2.0
+
+- Added support for generating custom metadata structures based on attributes to augment the existing simple name/value pair property mechanism. (Issue #519)
+
+# 3.1.1
+
+- Updated versioning scheme so assembly version changes with each release. (Issue #502)
 
 # 3.1.0
-
-## Changes
 
 - Added `WithMetadataAttribute` and `WithMetadataFilter` registration extensions.
 
