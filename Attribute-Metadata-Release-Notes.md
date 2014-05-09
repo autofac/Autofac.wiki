@@ -1,5 +1,9 @@
 A list of changes and bug fixes included in recent versions.
 
+# 3.2.1
+
+- Fixed the NuGet package requirements so the core Autofac version and NuGet minimum requirement version line up.
+
 # 3.2.0
 
 - Added support for generating custom metadata structures based on attributes to augment the existing simple name/value pair property mechanism. (Issue #519)
