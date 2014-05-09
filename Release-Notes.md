@@ -1,5 +1,9 @@
 # A list of changes and bug fixes included in recent versions.
 
+# 3.4.0
+
+- Resolved issue #466: Pushed the notion of per-request lifetime scope into Autofac core. Individual web/OWIN request mechanisms have been marked obsolete in favor of the new central method.
+
 # 3.3.0
 
 ## Bug Fixes
