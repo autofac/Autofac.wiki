@@ -2,19 +2,25 @@
 
 Open generic types are registered with open generic services. Given a service type and an implementation type:
 
-    public interface IRepository<T> { }
-    
-    public class NHibernateRepository<T> : IRepository<T> { }
+```csharp
+public interface IRepository<T> { }
+
+public class NHibernateRepository<T> : IRepository<T> { }
+```
 
 Use the `RegisterGeneric()` method to configure the container:
 
-    builder.RegisterGeneric(typeof(NHibernateRepository<>))
-       .As(typeof(IRepository<>));
+```csharp
+builder.RegisterGeneric(typeof(NHibernateRepository<>))
+   .As(typeof(IRepository<>));
+```
 
 When concrete service types are resolved, the implementation type will be closed appropriately:
 
-    // Returns NHibernateRepository<User>
-    var userRepo = container.Resolve<IRepository<User>>();
+```csharp
+// Returns NHibernateRepository<User>
+var userRepo = container.Resolve<IRepository<User>>();
+```
 
 ### Constraints
 
@@ -22,4 +28,4 @@ Autofac respects generic type constraints. If a constraint on the implementation
 
 ### Parameter Mapping
 
-Some complex parameter mapping is supported. Generic parameters may be reordered. Implementations may specialise service types (see [these test cases](http://code.google.com/p/autofac/source/browse/src/Test/Autofac.Tests/Features/OpenGenerics/GenericsForNullableScenarioTests.cs?r=37d4aaa8a6a71ac34243e976a6d1d3b196595bb5).)
+Some complex parameter mapping is supported. Generic parameters may be reordered. Implementations may specialise service types (see [these test cases](https://github.com/autofac/Autofac/blob/4c5f4ca554137f184cb705035011c3a0261c1128/Core/Tests/Autofac.Tests/Features/OpenGenerics/GenericsForNullableScenarioTests.cs).)
