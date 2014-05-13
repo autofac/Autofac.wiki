@@ -16,33 +16,39 @@ You need to include Autofac.Integration.NMock2.dll, Autofac.dll and NMock2.dll i
 
 Using the Autofac.Integration.NMock2 is as simple as
 
-    using (var mock = new AutoMock())
-    {
-        Expect.Once.On(mock.Resolve<IServiceB>()).Method("RunB");
-        Expect.Once.On(mock.Resolve<IServiceA>()).Method("RunA");        
-    
-        var component = mock.Create<TestComponent>();
-        component.RunAll();
-    }
+```csharp
+using (var mock = new AutoMock())
+{
+    Expect.Once.On(mock.Resolve<IServiceB>()).Method("RunB");
+    Expect.Once.On(mock.Resolve<IServiceA>()).Method("RunA");        
+
+    var component = mock.Create<TestComponent>();
+    component.RunAll();
+}
+```
 
 In this code snippet we test some `TestComponent` that has the dependencies on `IServiceA` and `IServiceA`. It is expected that their Run methods will be called when we execute `TestComponent.RunAll()`.
 
 Note, that `using (var mock = new AutoMock())` statement is equal to `using (var mockery = new Mockery())` from the NMock2 and thus there is no need to call `Mockery.VerifyAllExpectationsHaveBeenMet()`.
 
 If you want to ensure that methods get called in a certain order, then the following initialization could be used:
-    using (var mock = AutoMock.GetOrdered())
-    {
-        ...
-    }
+
+```csharp
+using (var mock = AutoMock.GetOrdered())
+{
+    ...
+}
+```
 
 Here's the formal usage scenario:
-1. Setup the !AutoMock with `using` statement.
+
+1. Setup the AutoMock with `using` statement.
 1. Define expectations.
 1. Create the test object in the container.
 1. Perform testable actions.
 1. When the container goes out of the scope, the expectations will be verified.
 
-You can refer to NMock2 [cheat cheet](http://nmock.org/cheatsheet.html) for more ways to setup your expectations.
+You can refer to the [NMock2 Expectations documentation](http://nmock2.sourceforge.net/Expectations.html) for more ways to setup your expectations.
 
 # Advanced Options
 
