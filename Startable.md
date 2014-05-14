@@ -20,23 +20,27 @@ Components that need to have something like a `Start()` method called *each time
 
 Startable components must implement the `Autofac.IStartable` interface.
 
-    public class StartupMessageWriter : IStartable
-    {
-       public void Start()
-       {
-          Console.WriteLine("App is starting up!");
-       }
-    }
+```csharp
+public class StartupMessageWriter : IStartable
+{
+   public void Start()
+   {
+      Console.WriteLine("App is starting up!");
+   }
+}
+```
 
 ## Register the Startable Component
 
 Startable components are just regular components, that can be registered in the usual way and can take constructor dependencies as needed. **You must register the type as `IStartable`** for the startup action to be called.
 
-    var builder = new ContainerBuilder();
-    builder
-       .RegisterType<StartupMessageWriter>()
-       .As<IStartable>()
-       .SingleInstance();
+```csharp
+var builder = new ContainerBuilder();
+builder
+   .RegisterType<StartupMessageWriter>()
+   .As<IStartable>()
+   .SingleInstance();
+```
 
 When the container is built, the type will be activated and the `IStartable.Start()` method will be called. In this example, a message will be written to the console.
 
@@ -46,7 +50,9 @@ An auto-activated component is a component that simply needs to be activated one
 
 To register an auto-activated component, use the `AutoActivate()` registration extension.
 
-    var builder = new ContainerBuilder();
-    builder
-       .RegisterType<TypeRequiringWarmStart>()
-       .AutoActivate();
+```csharp
+var builder = new ContainerBuilder();
+builder
+   .RegisterType<TypeRequiringWarmStart>()
+   .AutoActivate();
+```
