@@ -4,11 +4,13 @@
 
 Otherwise known as convention-driven registration or *scanning*, Autofac can register a set of types from an assembly according to user-specified rules:
 
-    var dataAccess = Assembly.GetExecutingAssembly();
-    
-    builder.RegisterAssemblyTypes(dataAccess)
-        .Where(t => t.Name.EndsWith("Repository"))
-        .AsImplementedInterfaces();
+```csharp
+var dataAccess = Assembly.GetExecutingAssembly();
+
+builder.RegisterAssemblyTypes(dataAccess)
+    .Where(t => t.Name.EndsWith("Repository"))
+    .AsImplementedInterfaces();
+```
 
 Each `RegisterAssemblyTypes()` call will apply one set of rules only - multiple invocations of `RegisterAssemblyTypes()` are necessary if there are multiple different sets of components to register.
 
@@ -18,16 +20,21 @@ Each `RegisterAssemblyTypes()` call will apply one set of rules only - multiple 
 
 To filter the types that are registered, use `Where()`, as in:
 
-        Where(t => t.Name.EndsWith("Repository"))
+```csharp
+Where(t => t.Name.EndsWith("Repository"))
+```
 
 To exclude types from scanning, use `Except()`:
 
-        Except<MyUnwantedType>()
+```csharp
+Except<MyUnwantedType>()
+```
 
 Or, customise the registration for the excluded type with:
 
-        Except<MyCustomisedType>(ct =>
-            ct.As<ISpecial>().SingleInstance())
+```csharp
+Except<MyCustomisedType>(ct => ct.As<ISpecial>().SingleInstance())
+```
 
 Multiple filters can be used, in which case they will be applied with logical AND.
 
@@ -35,11 +42,15 @@ Multiple filters can be used, in which case they will be applied with logical AN
 
 The registration syntax for `RegisterAssemblyTypes()` is a superset of the registration syntax for single types, so methods like `As()` all work with assemblies as well, e.g.:
 
-        As<IRepository>()
+```csharp
+As<IRepository>()
+```
 
 Additional overloads to `As()` and `Named()` accept lambda expressions that determine, for a type, which services it will provide:
 
-        As(t => t.GetInterfaces()[0])
+```csharp
+As(t => t.GetInterfaces()[0])
+```
 
 As with normal component registrations, multiple calls to `As()` are added together.
 
@@ -67,36 +78,44 @@ Module scanning is performed with the `RegisterAssemblyModules` registration met
 
 The two simple module classes below live in the same assembly and each register a single component: `AComponent` and `BComponent`.
 
-    public class AModule : Module
-    {
-        protected override void Load(ContainerBuilder builder)
-        {
-            builder.Register(c => new AComponent()).As<AComponent>();
-        }
-    }
-     
-    public class BModule : Module
-    {
-        protected override void Load(ContainerBuilder builder)
-        {
-            builder.Register(c => new BComponent()).As<BComponent>();
-        }
-    }
+```csharp
+public class AModule : Module
+{
+    protected override void Load(ContainerBuilder builder)
+    {
+        builder.Register(c => new AComponent()).As<AComponent>();
+    }
+}
+ 
+public class BModule : Module
+{
+    protected override void Load(ContainerBuilder builder)
+    {
+        builder.Register(c => new BComponent()).As<BComponent>();
+    }
+}
+```
 
 The overload of `RegisterAssemblyModules` that does not accept a type parameter will register all classes implementing `IModule` found in the provided list of assemblies. In the example below both `AComponent` and `BComponent` are registered because `AModule` and `BModule` are both `IModule` implementations.
 
-    var assembly = typeof(AComponent).Assembly;
-    var builder = new ContainerBuilder();
-    builder.RegisterAssemblyModules(assembly);
+```csharp
+var assembly = typeof(AComponent).Assembly;
+var builder = new ContainerBuilder();
+builder.RegisterAssemblyModules(assembly);
+```
 
 The overload with the generic type parameter allows you to specify a base type that the modules must derive from. In this example only `AComponent` is registered because the scanning is restricted to modules of type `AModule`.
 
-    var assembly = typeof(AComponent).Assembly;
-    var builder = new ContainerBuilder();
-    builder.RegisterAssemblyModules<AModule>(assembly);
+```csharp
+var assembly = typeof(AComponent).Assembly;
+var builder = new ContainerBuilder();
+builder.RegisterAssemblyModules<AModule>(assembly);
+```
 
 The final overload also allows the base type that the modules must derive from to be specified but uses a `Type` parameter instead.
 
-    var assembly = typeof(AComponent).Assembly;
-    var builder = new ContainerBuilder();
-    builder.RegisterAssemblyModules(typeof(AModule), assembly);
+```csharp
+var assembly = typeof(AComponent).Assembly;
+var builder = new ContainerBuilder();
+builder.RegisterAssemblyModules(typeof(AModule), assembly);
+```
