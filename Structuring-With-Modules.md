@@ -2,7 +2,7 @@
 
 # Introduction
 
-IoC uses [[Component Creation|components]] as the basic building blocks of an application. Providing access to the constructor parameters and properties of components is very commonly used as a means to achieve [[Xml Configuration|deployment-time configuration]].
+IoC uses [[components|Component Creation]] as the basic building blocks of an application. Providing access to the constructor parameters and properties of components is very commonly used as a means to achieve [[deployment-time configuration|Xml Configuration]].
 
 This is generally a dubious practice for the following reasons:
 
@@ -52,36 +52,42 @@ Configuring components within modules is dynamic: the behaviour of a module can 
 
 This module provides the `IVehicle` service:
 
-    public class CarTransportModule : Module
-    {
-      public bool ObeySpeedLimit { get; set; }
-    
-      protected override void Load(ContainerBuilder builder)
-      {
-        builder.Register(c => new Car(c.Resolve<IDriver>())).As<IVehicle>();
-    
-        if (ObeySpeedLimit)
-          builder.Register(c => new SaneDriver()).As<IDriver>();
-        else
-          builder.Register(c => new CrazyDriver()).As<IDriver>();
-      }
-    }
+```csharp
+public class CarTransportModule : Module
+{
+  public bool ObeySpeedLimit { get; set; }
+
+  protected override void Load(ContainerBuilder builder)
+  {
+    builder.Register(c => new Car(c.Resolve<IDriver>())).As<IVehicle>();
+
+    if (ObeySpeedLimit)
+      builder.Register(c => new SaneDriver()).As<IDriver>();
+    else
+      builder.Register(c => new CrazyDriver()).As<IDriver>();
+  }
+}
+```
 
 ## Encapsulated Configuration
 
 Our `CarTransportModule` provides the `ObeySpeedLimit` configuration parameter without exposing the fact that this is implemented by choosing between a sane or a crazy driver. Clients using the module can use it by declaring their intentions:
 
-    builder.RegisterModule(new CarTransportModule() {
-      ObeySpeedLimit = true
-    });
+```csharp
+builder.RegisterModule(new CarTransportModule() {
+  ObeySpeedLimit = true
+});
+```
 
 or in XML:
 
-    <module type="CarTransportModule">
-      <properties>
-        <property name="ObeySpeedLimit" value="true" />
-      </properties>
-    </module>
+```xml
+<module type="CarTransportModule">
+  <properties>
+    <property name="ObeySpeedLimit" value="true" />
+  </properties>
+</module>
+```
 
 This is valuable because the implementation of the module can vary without a flow on effect. That's the idea of encapsulation, after all.
 
@@ -91,14 +97,18 @@ Although clients of the `CarTransportModule` are probably primarily concerned wi
 
 It is a 'best practice' when using Autofac to add any XML configuration *after* programmatic configuration, e.g.:
 
-    builder.RegisterModule(new CarTransportModule());
-    builder.RegisterModule(new ConfigurationSettingsReader());
+```csharp
+builder.RegisterModule(new CarTransportModule());
+builder.RegisterModule(new ConfigurationSettingsReader());
+```
 
 In this way, 'emergency' overrides can be made in the XML configuration file:
 
-    <component
-      service="IDriver"
-      type="LearnerDriver" />
+```xml
+<component
+  service="IDriver"
+  type="LearnerDriver" />
+```
 
 So, modules increase encapsulation but don't preclude you from tinkering with their innards if you have to.
 
@@ -108,13 +118,15 @@ Modules can be dynamic - that is, they can configure themselves to their executi
 
 When a module is loaded, it can do nifty things like check the environment:
 
-    protected override void Load(ContainerBuilder builder)
-    {
-      if (Environment.OSVersion.Platform == PlatformID.Unix)
-        RegisterUnixPathFormatter(builder);
-      else
-        RegisterWindowsPathFormatter(builder);
-    }
+```csharp
+protected override void Load(ContainerBuilder builder)
+{
+  if (Environment.OSVersion.Platform == PlatformID.Unix)
+    RegisterUnixPathFormatter(builder);
+  else
+    RegisterWindowsPathFormatter(builder);
+}
+```
 
 # Common Use Cases for Modules
 
