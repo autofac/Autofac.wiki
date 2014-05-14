@@ -2,35 +2,35 @@
 
 # 3.4.0
 
-- Resolved issue #466: Pushed the notion of per-request lifetime scope into Autofac core. Individual web/OWIN request mechanisms have been marked obsolete in favor of the new central method.
+- Resolved issue [issue 466](https://github.com/autofac/Autofac/issues/466): Pushed the notion of per-request lifetime scope into Autofac core. Individual web/OWIN request mechanisms have been marked obsolete in favor of the new central method.
 
 # 3.3.0
 
 ## Bug Fixes
 
-- Resolved issue #269: Func<T,U,...> should not be resolvable if any parameter types are duplicated.
+- Resolved issue [issue 269](https://github.com/autofac/Autofac/issues/269): Func<T,U,...> should not be resolvable if any parameter types are duplicated.
 
 # 3.2.0
 
 ## Bug Fixes
 
-- Resolved issue #462: Switched `ContainerBuilder.Update` optional parameter to two separate method overloads.
+- Resolved issue [issue 462](https://github.com/autofac/Autofac/issues/462): Switched `ContainerBuilder.Update` optional parameter to two separate method overloads.
 
 ## Changes
 
-- Resolved Issue #474: Added a new `IModuleRegistrar` interface so module registrations can be chained off of a `ContainerBuilder` in a fluent fashion.
+- Resolved Issue [issue 474](https://github.com/autofac/Autofac/issues/474): Added a new `IModuleRegistrar` interface so module registrations can be chained off of a `ContainerBuilder` in a fluent fashion.
 
 # 3.1.4
 
 ## Bug Fixes
 
-- Resolved [issue 464](https://github.com/autofac/Autofac/issues#issue/464): `InjectProperties` now ignores properties that contain a collection of value types (includes `IList`, `ICollection` and `IReadOnlyCollection`).
+- Resolved [issue 464](https://github.com/autofac/Autofac/issues/464): `InjectProperties` now ignores properties that contain a collection of value types (includes `IList`, `ICollection` and `IReadOnlyCollection`).
 
 # 3.1.3
 
 ## Bug Fixes
 
-- Resolved issue #454: Added support for `AutoActivate/IStartable` on `Update`.
+- Resolved issue [issue 454](https://github.com/autofac/Autofac/issues/454): Added support for `AutoActivate/IStartable` on `Update`.
 
 ## Changes
 
@@ -40,7 +40,7 @@
 
 ## Bug Fixes
 
-- Issue 450: DynamicProxy2 integration is broken after upgrade to Autofac 3.1.
+- [Issue 450](https://github.com/autofac/Autofac/issues/450): DynamicProxy2 integration is broken after upgrade to Autofac 3.1.
 
 # 3.1.0
 
@@ -59,7 +59,7 @@
 
 ## Bug Fixes
 
-- Issue 413: Resolving a `SingleInstance` registration locks during subsequent resolves, even if the instance has already been created.
+- [Issue 413](https://github.com/autofac/Autofac/issues/413): Resolving a `SingleInstance` registration locks during subsequent resolves, even if the instance has already been created.
 
 # 3.0.2
 
@@ -70,8 +70,8 @@
 
 ## Bug Fixes
 
-- Resolved [issue 414](https://github.com/autofac/Autofac/issues#issue/414): Made sure the result from `MetadataViewProvider` is captured in the closure created for the delegate registration instead of being created on each invocation.
-- Resolved Issue 421: Generic parameters constrained with complex generic types fail to resolve.
+- Resolved [issue 414](https://github.com/autofac/Autofac/issues/414): Made sure the result from `MetadataViewProvider` is captured in the closure created for the delegate registration instead of being created on each invocation.
+- Resolved [Issue 421](https://github.com/autofac/Autofac/issues/421): Generic parameters constrained with complex generic types fail to resolve.
 
 # 3.0.1
 
@@ -89,11 +89,11 @@
 
 ## Bug Fixes
 
-- Issue 310: Resolve fails on MEF export of type `object`
-- Issue 352: Security exception in Silverlight 5
-- Issue 394: `ContainerBuilder.RegisterAssemblyType` depends on assembly list order
-- Issue 326: If MEF contract type has generics the MEF integration fails
-- Issue 343: Include inner exception message in outer exception message when wrapping exceptions from constructors
+- [Issue 310](https://github.com/autofac/Autofac/issues/310): Resolve fails on MEF export of type `object`
+- [Issue 352](https://github.com/autofac/Autofac/issues/352): Security exception in Silverlight 5
+- [Issue 394](https://github.com/autofac/Autofac/issues/394): `ContainerBuilder.RegisterAssemblyType` depends on assembly list order
+- [Issue 326](https://github.com/autofac/Autofac/issues/326): If MEF contract type has generics the MEF integration fails
+- [Issue 343](https://github.com/autofac/Autofac/issues/343): Include inner exception message in outer exception message when wrapping exceptions from constructors
 
 # 3.0.0 Beta 2
 
@@ -110,17 +110,17 @@
 
 ## Bug Fixes
 
-- Issue 303: `AutofacDomainServiceFactory` creates instances in the root container.
-- Issue 305: Add `RegisterAssemblyTypes` overload which gets a list of types.
-- Issue 365: Configured Nested Containers Lose `LimitType` on Component Registrations - Affects WCF Service Resolution.
-- Issue 391: Cannot use `ActionFilterFor` for both MVC and Web API controllers on the same registration.
-- Issue 396: `ExtensibleActionInvoker` incorrectly holds attachment to expired lifetime scope in MVC4.
-- Issue 339: Improve the way Autofac.Integration.Wcf exposes the `LifetimeScope`.
-- Issue 351: `Autofac.Integration.Mvc` fails when Glimpse.Mvc3 is installed.
-- Issue 355: AutofacContrib.DynamicProxy2: Internal interfaces are not intercepted (and no exception).
-- Issue 361: DynamicProxy interception does not work for WCF clients.
-- Issue 397: Nested lifetime scopes aren't disposed when the parent is disposed.
-- Issue 388: Wrapper around `IStartable` to make a component implicitly activated.
+- [Issue 303](https://github.com/autofac/Autofac/issues/303): `AutofacDomainServiceFactory` creates instances in the root container.
+- [Issue 305](https://github.com/autofac/Autofac/issues/305): Add `RegisterAssemblyTypes` overload which gets a list of types.
+- [Issue 365](https://github.com/autofac/Autofac/issues/365): Configured Nested Containers Lose `LimitType` on Component Registrations - Affects WCF Service Resolution.
+- [Issue 391](https://github.com/autofac/Autofac/issues/391): Cannot use `ActionFilterFor` for both MVC and Web API controllers on the same registration.
+- [Issue 396](https://github.com/autofac/Autofac/issues/396): `ExtensibleActionInvoker` incorrectly holds attachment to expired lifetime scope in MVC4.
+- [Issue 339](https://github.com/autofac/Autofac/issues/339): Improve the way Autofac.Integration.Wcf exposes the `LifetimeScope`.
+- [Issue 351](https://github.com/autofac/Autofac/issues/351): `Autofac.Integration.Mvc` fails when Glimpse.Mvc3 is installed.
+- [Issue 355](https://github.com/autofac/Autofac/issues/355): AutofacContrib.DynamicProxy2: Internal interfaces are not intercepted (and no exception).
+- [Issue 361](https://github.com/autofac/Autofac/issues/361): DynamicProxy interception does not work for WCF clients.
+- [Issue 397](https://github.com/autofac/Autofac/issues/397): Nested lifetime scopes aren't disposed when the parent is disposed.
+- [Issue 388](https://github.com/autofac/Autofac/issues/388): Wrapper around `IStartable` to make a component implicitly activated.
 
 # 3.0.0 Beta
 
@@ -142,17 +142,17 @@
 
 ## Bug Fixes
 
-- Issue 389: Exception thrown in `AutofacFilterProvider` when other filter instances registered in the container
-- Issue 379: There is an errror when using Autofac.Integration.Mvc, Autofac.Integration.WebApi and Autofac.Integration.Web together
-- Issue 376: Exception while trying to throw an exception in Metro app
-- Issue 368: MVC `ExtensibleActionInvoker.GetParameterValue` Can't Be Disabled
-- Issue 386: Support configuration reading from XML file that is not app.config
-- Issue 271: Could not register more then one `Module` with the same type but with different parameters in XmlConfiguration
-- Issue 378: Make `Container.Empty` immutable
-- Issue 358: Portable build warnings in a Metro style app
-- Issue 352: Provide Silverlight 5 Support
-- Issue 287: Guidance for building AutofacContrib packages and moving to nuget
-- Issue 252: Single solution for Autofac + AutofacContrib
+- [Issue 389](https://github.com/autofac/Autofac/issues/389): Exception thrown in `AutofacFilterProvider` when other filter instances registered in the container
+- [Issue 379](https://github.com/autofac/Autofac/issues/379): There is an errror when using Autofac.Integration.Mvc, Autofac.Integration.WebApi and Autofac.Integration.Web together
+- [Issue 376](https://github.com/autofac/Autofac/issues/376): Exception while trying to throw an exception in Metro app
+- [Issue 368](https://github.com/autofac/Autofac/issues/368): MVC `ExtensibleActionInvoker.GetParameterValue` Can't Be Disabled
+- [Issue 386](https://github.com/autofac/Autofac/issues/386): Support configuration reading from XML file that is not app.config
+- [Issue 271](https://github.com/autofac/Autofac/issues/271): Could not register more then one `Module` with the same type but with different parameters in XmlConfiguration
+- [Issue 378](https://github.com/autofac/Autofac/issues/378): Make `Container.Empty` immutable
+- [Issue 358](https://github.com/autofac/Autofac/issues/358): Portable build warnings in a Metro style app
+- [Issue 352](https://github.com/autofac/Autofac/issues/352): Provide Silverlight 5 Support
+- [Issue 287](https://github.com/autofac/Autofac/issues/287): Guidance for building AutofacContrib packages and moving to nuget
+- [Issue 252](https://github.com/autofac/Autofac/issues/252): Single solution for Autofac + AutofacContrib
 
 # 2.6.3.862
 
@@ -163,7 +163,7 @@
 
 ## Bug Fixes
 
-- Issue 373: The `ConstructorParameterBinding` now uses a `ConcurrentDictionary` for caching `ConstructorInvoker` instances to support multiple containers being present in the same `AppDomain`.
+- [Issue 373](https://github.com/autofac/Autofac/issues/373): The `ConstructorParameterBinding` now uses a `ConcurrentDictionary` for caching `ConstructorInvoker` instances to support multiple containers being present in the same `AppDomain`.
 
 # 2.6.2.859
 
@@ -203,16 +203,16 @@
 
 ## Bug Fixes
 
-- Issue 329: types are filtered by compatibilty before invoking key mapping functions when scanning assemblies.
-- Issue 333: enable `RegisterAssemblyTypes(...).PreserveExistingDefaults()`.
-- Issue 312: allow `ContainerBuilder.Update()` on the `ComponentRegistry` of any.
-- Issue 327: allow autowiring of enum properties.
-- Issue 319: support list and dictionary literals in XML configuration.
-- Issue 330: corrections to generic type constraint checking where the constraint type is an interface.
-- Issue 331: fix build warnings and runtime issues using Moq integration.
-- Issue 227: breaking change additional options (and enum rather than boolean parameter) for `PropertiesAutowired()`.
-- Issue 311: fixed potential lifetime issues when injecting into MVC filter attributes.
-- Issue 309: fixed some issues in `TypeExtensions.IsClosedTypeOf()`.
+- [Issue 329](https://github.com/autofac/Autofac/issues/329): types are filtered by compatibilty before invoking key mapping functions when scanning assemblies.
+- [Issue 333](https://github.com/autofac/Autofac/issues/333): enable `RegisterAssemblyTypes(...).PreserveExistingDefaults()`.
+- [Issue 312](https://github.com/autofac/Autofac/issues/312): allow `ContainerBuilder.Update()` on the `ComponentRegistry` of any.
+- [Issue 327](https://github.com/autofac/Autofac/issues/327): allow autowiring of enum properties.
+- [Issue 319](https://github.com/autofac/Autofac/issues/319): support list and dictionary literals in XML configuration.
+- [Issue 330](https://github.com/autofac/Autofac/issues/330): corrections to generic type constraint checking where the constraint type is an interface.
+- [Issue 331](https://github.com/autofac/Autofac/issues/331): fix build warnings and runtime issues using Moq integration.
+- [Issue 227](https://github.com/autofac/Autofac/issues/227): breaking change additional options (and enum rather than boolean parameter) for `PropertiesAutowired()`.
+- [Issue 311](https://github.com/autofac/Autofac/issues/311): fixed potential lifetime issues when injecting into MVC filter attributes.
+- [Issue 309](https://github.com/autofac/Autofac/issues/309): fixed some issues in `TypeExtensions.IsClosedTypeOf()`.
 
 # 2.4.5
 
@@ -246,4 +246,4 @@
 ## Bug Fixes
 
 - Bug fixes and enhancements in AutofacContrib.Multitenant and AutofacContrib.Attributed.
-- Fixed bug #288 – resolve all failing in customised lifetime scopes when one component supports multiple interfaces.
+- Fixed bug [issue 288](https://github.com/autofac/Autofac/issues/288) – resolve all failing in customised lifetime scopes when one component supports multiple interfaces.
