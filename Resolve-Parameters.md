@@ -4,14 +4,18 @@
 
 `Resolve` accepts parameters using a variable-length argument list:
 
-    var fred = Resolve<Person>(new NamedParameter("name", "Fred"));
+```csharp
+var fred = Resolve<Person>(new NamedParameter("name", "Fred"));
+```
 
 This will map automatically to the named constructor parameters on the implementation class, if it was registered using Reflection, e.g.:
 
-    class Person
-    {
-      public Person(string name)
-      ...
+```csharp
+class Person
+{
+  public Person(string name)
+  ...
+```
 
 # Available Parameter Types
 
@@ -29,8 +33,10 @@ Autofac offers several different parameter matching strategies:
 
 If `Person` is to be registered using an expression, the parameters can be accessed from a second available delegate parameter of type `IEnumerable<Parameter>`:
 
-    builder.Register((c, p) => new Person(p.Named<string>("name")));
+```csharp
+builder.Register((c, p) => new Person(p.Named<string>("name")));
+```
 
 # Delegate Factories
 
-Check out [[Delegate Factories|Delegate-Factories]] for a cleaner way to create components that require parameters.
+Check out [[Delegate Factories]] for a cleaner way to create components that require parameters.
