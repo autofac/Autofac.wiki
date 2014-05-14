@@ -12,17 +12,21 @@ It is usually only necessary to tag components whose scope matches one of the le
 
 A tag can be of any type - strings or enumerations are the most common options:
 
-    builder.Register(c => new HomeController()).InMatchingLifetimeScope("request");
-    
-    var container = builder.Build();
-    container.Tag = "application";
+```csharp
+builder.Register(c => new HomeController()).InMatchingLifetimeScope("request");
+
+var container = builder.Build();
+container.Tag = "application";
+```
 
 In this example `"application"` is the tag applied to the root lifetime in which singleton instances will reside, and `"request"` is the tag applied to the lifetime servicing HTTP requests:
 
-    // A 'request lifetime' is created for every web request
-    // and disposed of when the request processing completes
-    var requestLifetime = container.BeginLifetimeScope();
-    requestLifetime.Tag = "request";
+```csharp
+// A 'request lifetime' is created for every web request
+// and disposed of when the request processing completes
+var requestLifetime = container.BeginLifetimeScope();
+requestLifetime.Tag = "request";
+```
 
 # Resolving Instances
 
