@@ -95,11 +95,11 @@ public class Global : HttpApplication, IContainerProviderAccessor
 
 **For a web forms application**, the above steps are all you need to do. The rest of this document will explain some additional/advanced usage scenarios.
 
-**If you're using ASP.NET MVC** in an MVC/web forms hybrid application [[Mvc Integration|there are a few additional integration steps.]]
+**If you're using ASP.NET MVC** in an MVC/web forms hybrid application [[there are a few additional integration steps.|Mvc Integration]]
 
 # Component Lifetimes
 
-When you register components for injection, you have [[Instance Scope|the standard set of instance scopes to work with]]: per dependency, single instance, or per lifetime scope.
+When you register components for injection, you have [[the standard set of instance scopes to work with|Instance Scope]]: per dependency, single instance, or per lifetime scope.
 
 **ASP.NET integration adds a special component lifetime that allows a component instance to live for the life of a single HTTP request.** You can register components using the "InstancePerHttpRequest()" extension method in the `Autofac.Integration.Web` namespace:
 
@@ -134,7 +134,7 @@ Note you need both the Autofac and Autofac.Integration.Web namespaces in there t
 
 # Web Forms Tips and Tricks
 
-There are some specific techniques and tips you can take advantage of when working with ASP.NET web forms. For MVC tips, see the [[Mvc Integration|ASP.NET MVC integration page]].
+There are some specific techniques and tips you can take advantage of when working with ASP.NET web forms. For MVC tips, see the [[ASP.NET MVC integration page|Mvc Integration]].
 
 ## Implementing Web Forms Pages and User Controls
 
