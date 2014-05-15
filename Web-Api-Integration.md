@@ -9,9 +9,9 @@ To add Autofac ASP.NET Web API integration to your project, at a minimum you nee
 
 ## Add References
 
-The easiest way to add references to the required assemblies is to use !NuGet. The instructions for that are below. If you are unable to use !NuGet, instructions are also provided for manually adding the references
+The easiest way to add references to the required assemblies is to use NuGet. The instructions for that are below. If you are unable to use NuGet, instructions are also provided for manually adding the references
 
-**For !NuGet, install the [Autofac.WebApi](https://nuget.org/packages/Autofac.WebApi) package.** The appropriate references will be added to your project.
+**For NuGet, install the [Autofac.WebApi](https://nuget.org/packages/Autofac.WebApi) package.** The appropriate references will be added to your project.
 
 **For manual references** download Autofac and add references to:
 - `Autofac.dll`
@@ -21,45 +21,53 @@ The easiest way to add references to the required assemblies is to use !NuGet. T
 
 The code below is all that is required to get the Web API integration up and running. When hosting in IIS this code is added to the `Application_Start` method on the `HttpApplication`. In a self-hosting scenario this code should be executed before opening the `HttpSelfHostServer`. Each step will be further described in the subsequent sections.
 
-    // Create the container builder.
-    var builder = new ContainerBuilder();
-    
-    // Register the Web API controllers.
-    builder.RegisterApiControllers(Assembly.GetExecutingAssembly());
-    
-    // Register other dependencies.
-    builder.Register(c => new Logger()).As<ILogger>().InstancePerApiRequest();
-    
-    // Build the container.
-    var container = builder.Build();
-    
-    // Create the depenedency resolver.
-    var resolver = new AutofacWebApiDependencyResolver(container);
-    
-    // Configure Web API with the dependency resolver.
-    GlobalConfiguration.Configuration.DependencyResolver = resolver;
+```csharp
+// Create the container builder.
+var builder = new ContainerBuilder();
+
+// Register the Web API controllers.
+builder.RegisterApiControllers(Assembly.GetExecutingAssembly());
+
+// Register other dependencies.
+builder.Register(c => new Logger()).As<ILogger>().InstancePerApiRequest();
+
+// Build the container.
+var container = builder.Build();
+
+// Create the depenedency resolver.
+var resolver = new AutofacWebApiDependencyResolver(container);
+
+// Configure Web API with the dependency resolver.
+GlobalConfiguration.Configuration.DependencyResolver = resolver;
+```
 
 ## Register Controllers
 
-Inside the !Application_Start method in the `Global.asax.cs` register your controllers and their dependencies.
+Inside the Application_Start method in the `Global.asax.cs` register your controllers and their dependencies.
 
 You can do this manually...
 
-    var builder = new ContainerBuilder();
-    builder.RegisterType<ValuesController>().InstancePerApiRequest();
+```csharp
+var builder = new ContainerBuilder();
+builder.RegisterType<ValuesController>().InstancePerApiRequest();
+```
 
 ...or you can use a provided extension method to register all the controllers in an assembly all at once:
 
-    var builder = new ContainerBuilder();
-    builder.RegisterApiControllers(Assembly.GetExecutingAssembly());
+```csharp
+var builder = new ContainerBuilder();
+builder.RegisterApiControllers(Assembly.GetExecutingAssembly());
+```
 
 ## Set the Dependency Resolver
 
 After building your container pass it into a new instance of the `AutofacWebApiDependencyResolver` class. Finally, use the static `GlobalConfiguration.Configuration.DependencyResolver` property to let ASP.NET Web API know that it should locate services using the `AutofacWebApiDependencyResolver`. This is Autofac's implementation of the new `IDependencyResolver` interface.
 
-    IContainer container = builder.Build();
-    var resolver = new AutofacWebApiDependencyResolver(container);
-    GlobalConfiguration.Configuration.DependencyResolver = resolver;
+```csharp
+IContainer container = builder.Build();
+var resolver = new AutofacWebApiDependencyResolver(container);
+GlobalConfiguration.Configuration.DependencyResolver = resolver;
+```
 
 # Filters without attributes
 
@@ -71,38 +79,44 @@ You need to register the Autofac filter provider implementation because it is do
 
 When hosting in IIS this will be `GlobalConfiguration.Configuration`.
 
-    var builder = new ContainerBuilder();
-    builder.RegisterWebApiFilterProvider(GlobalConfiguration.Configuration);
+```csharp
+var builder = new ContainerBuilder();
+builder.RegisterWebApiFilterProvider(GlobalConfiguration.Configuration);
+```
 
 For self-hosting you would pass in your `HttpSelfHostConfiguration` instance instead.
 
-    var builder = new ContainerBuilder();
-    var configuration = new HttpSelfHostConfiguration("http://localhost:8080");
-    builder.RegisterWebApiFilterProvider(configuration);
+```csharp
+var builder = new ContainerBuilder();
+var configuration = new HttpSelfHostConfiguration("http://localhost:8080");
+builder.RegisterWebApiFilterProvider(configuration);
+```
 
 ## Implement the Filter interface
 
 Instead of deriving from one of the existing Web API filter attributes your class implements the appropriate filter interface defined in the integration. The filter below is an action filter and  implements `IAutofacActionFilter` instead of `IActionFilter` from `System.Web.Http.Filters`. *The reason for the separate interface is explained in detail in a later section*.
 
-    public class LoggingActionFilter : IAutofacActionFilter
-    {
-        readonly ILogger _logger;
-     
-        public LoggingActionFilter(ILogger logger)
-        {
-            _logger = logger;
-        }
-     
-        public void OnActionExecuting(HttpActionContext actionContext)
-        {
-            _logger.Write(actionContext.ActionDescriptor.ActionName);
-        }
-     
-        public void OnActionExecuted(HttpActionExecutedContext actionExecutedContext)
-        {
-            _logger.Write(actionExecutedContext.ActionContext.ActionDescriptor.ActionName);
-        }
-    }
+```csharp
+public class LoggingActionFilter : IAutofacActionFilter
+{
+    readonly ILogger _logger;
+ 
+    public LoggingActionFilter(ILogger logger)
+    {
+        _logger = logger;
+    }
+ 
+    public void OnActionExecuting(HttpActionContext actionContext)
+    {
+        _logger.Write(actionContext.ActionDescriptor.ActionName);
+    }
+ 
+    public void OnActionExecuted(HttpActionExecutedContext actionExecutedContext)
+    {
+        _logger.Write(actionExecutedContext.ActionContext.ActionDescriptor.ActionName);
+    }
+}
+```
 
 ## Register the Filter
 
@@ -112,11 +126,13 @@ These methods require a generic type parameter for the type of the controller, a
 
 In the example below the filter is being applied to the `Get` action method on the `ValuesController`.
 
-    var builder = new ContainerBuilder();
-     
-    builder.Register(c => new LoggingActionFilter(c.Resolve<ILogger>()))
-        .AsWebApiActionFilterFor<ValuesController>(c => c.Get(default(int)))
-        .InstancePerApiRequest();
+```csharp
+var builder = new ContainerBuilder();
+ 
+builder.Register(c => new LoggingActionFilter(c.Resolve<ILogger>()))
+    .AsWebApiActionFilterFor<ValuesController>(c => c.Get(default(int)))
+    .InstancePerApiRequest();
+```
 
 When applying the filter to an action method that requires a parameter use the `default` keyword with the data type of the parameter as a placeholder in your lambda expression. For example, the `Get` action method in the example above required an `int` parameter and used `default(int)` as a strongly-typed placeholder in the lambda expression.
 
@@ -126,19 +142,23 @@ It is also possible to provide a base controller type in the generic type parame
 
 If you are wondering why special interfaces were introduced this should become more apparent if you take a look at the signature of the `IActionFilter` interface in Web API.
 
-    public interface IActionFilter : IFilter
-    {
-        Task<HttpResponseMessage> ExecuteActionFilterAsync(HttpActionContext actionContext, CancellationToken cancellationToken, Func<Task<HttpResponseMessage>> continuation);
-    }
+```csharp
+public interface IActionFilter : IFilter
+{
+    Task<HttpResponseMessage> ExecuteActionFilterAsync(HttpActionContext actionContext, CancellationToken cancellationToken, Func<Task<HttpResponseMessage>> continuation);
+}
+```
 
 Now compare that to the Autofac interface that you need to implement instead.
 
-    public interface IAutofacActionFilter
-    {
-        void OnActionExecuting(HttpActionContext actionContext);
-     
-        void OnActionExecuted(HttpActionExecutedContext actionExecutedContext);
-    }
+```csharp
+public interface IAutofacActionFilter
+{
+    void OnActionExecuting(HttpActionContext actionContext);
+ 
+    void OnActionExecuted(HttpActionExecutedContext actionExecutedContext);
+}
+```
 
 The problem is that the `OnActionExecuting` and `OnActionExecuted` methods are actually defined on the the `ActionFilterAttribute` and not on the `IActionFilter` interface. Extensive use of the `System.Threading.Tasks` namespace in Web API means that chaining the return task along with the appropriate error handling in the attribute actually requires a significant amount of code (the `ActionFilterAttribute` contains nearly 100 lines of code for that). This is definitely not something that you want to be handling yourself Autofac introduces the new interfaces to allow you to concentrate on implementing the code for your filter and not all that plumbing. Internally it creates custom instances of the actual Web API attributes that resolve the filter implementations from the container and execute them at the appropriate time.
 
@@ -152,11 +172,13 @@ Web API has an interesting feature that allows you to configure the set of Web A
 
 There is no escaping adding an attribute to the controller that the configuration should be applied to because that is the extension point defined by Web API. The Autofac integration includes an `AutofacControllerConfigurationAttribute` that you can apply to your Web API controllers to indicate that they require per-controller type configuration. The point to remember here is that the actual configuration of what services should be applied will be done when you build your container and there is no need to implement any of that in an actual attribute. In this case the attribute can be considered as purely a marker that indicates that the container will define the configuration information and provide the service instances.
 
-    [AutofacControllerConfiguration]
-    public class ValuesController : ApiController
-    {
-        // Implementation...
-    }
+```csharp
+[AutofacControllerConfiguration]
+public class ValuesController : ApiController
+{
+    // Implementation...
+}
+```
 
 ## Supported Services
 
@@ -185,17 +207,21 @@ In the list of the multiple-style services above the `MediaTypeFormatter` is act
 
 Here is an example of registering a custom `IHttpActionSelector` implementation as `InstancePerApiControllerType` for the `ValuesController`. When applied to a controller type all derived controllers will also receive the same configuration; the `AutofacControllerConfigurationAttribute` is inherited by derived controller types and the same behaviour applies to the registrations in the container. When you register a single-style services it will always replace the default service configured at the global level.
 
-    builder.Register(c => new CustomActionSelector())
-        .As<IHttpActionSelector>()
-        .InstancePerApiControllerType(typeof(ValuesController));
+```csharp
+builder.Register(c => new CustomActionSelector())
+    .As<IHttpActionSelector>()
+    .InstancePerApiControllerType(typeof(ValuesController));
+```
 
 ## Clearing existing services
 
 Multiple-style services are by default appended to the existing set of services configured at the global level. When registering multiple services with the container you can choose to clear the existing set of services so that only the ones you have registered as `InstancePerApiControllerType` will be used. This is done by setting the `clearExistingServices` parameter to `true` on the `InstancePerApiControllerType` method. Existing services of that type will be removed if any of the registrations for the multiple-style service indicate that they want that to happen.
 
-    builder.Register(c => new CustomModelBinderProvider())
-        .As<ModelBinderProvider>()
-        .InstancePerApiControllerType(typeof(ValuesController), clearExistingServices: true);
+```csharp
+builder.Register(c => new CustomModelBinderProvider())
+    .As<ModelBinderProvider>()
+    .InstancePerApiControllerType(typeof(ValuesController), clearExistingServices: true);
+```
 
 ## Limitations
 
