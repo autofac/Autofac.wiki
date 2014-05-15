@@ -1,9 +1,9 @@
 # Project Setup
 
 To add Autofac ASP.NET web forms integration to your project, at a minimum you need to:
-- [Reference Autofac assemblies.](WebFormsIntegration#Reference_Assemblies)
-- [Add Autofac web modules to Web.config.](WebFormsIntegration#Add_Modules_to_Web.config)
-- [Implement IContainerProviderAccessor in Global.asax.](WebFormsIntegration#Implement_IContainerProviderAccessor_in_Global.asax)
+- [Reference Autofac assemblies.](#wiki-add-references)
+- [Add Autofac web modules to Web.config.](#wiki-add-modules-to-webconfig)
+- [Implement IContainerProviderAccessor in Global.asax.](#wiki-implement-icontainerprovideraccessor-in-globalasax)
 
 ## Add References
 
@@ -138,9 +138,9 @@ There are some specific techniques and tips you can take advantage of when worki
 
 ## Implementing Web Forms Pages and User Controls
 
-In order to inject dependencies into web forms pages (`System.Web.UI.Page` instances) or user controls (`System.Web.UI.UserControl` instances) you must expose their dependencies as public properties that allow setting. This enables the `PropertyInjectionModule` ([as seen earlier](WebFormsIntegration#Add_Modules_to_Web.config)) to populate those properties for you.
+In order to inject dependencies into web forms pages (`System.Web.UI.Page` instances) or user controls (`System.Web.UI.UserControl` instances) you must expose their dependencies as public properties that allow setting. This enables the `PropertyInjectionModule` ([as seen earlier](#wiki-add-modules-to-webconfig)) to populate those properties for you.
 
-Be sure to register the dependencies you'll need at application startup ([as seen in the IContainerProviderAccessor implementation above](WebFormsIntegration#Implement_IContainerProviderAccessor_in_Global.asax))...
+Be sure to register the dependencies you'll need at application startup ([as seen in the IContainerProviderAccessor implementation above](#wiki-implement-icontainerprovideraccessor-in-globalasax))...
 
 ```csharp
 var builder = new ContainerBuilder();
@@ -169,7 +169,7 @@ public partial class MyPage : Page
 
 This same process of public property injection will work for user controls, too - just register the components at application startup and provide public get/set properties for the dependencies.
 
-It is important to note in the case of user controls that **properties will only be automatically injected if the control is created and added to the page's Controls collection by the PreLoad step of the page request lifecycle**. Controls created dynamically either in code or through templates like the Repeater will not be visible at this point and [must have their dependencies manually resolved](Web-Forms-Integration#manual-dependency-resolution).
+It is important to note in the case of user controls that **properties will only be automatically injected if the control is created and added to the page's Controls collection by the PreLoad step of the page request lifecycle**. Controls created dynamically either in code or through templates like the Repeater will not be visible at this point and [must have their dependencies manually resolved](#wiki-manual-dependency-resolution).
 
 ## Explicit Injection via Attributes
 
@@ -226,9 +226,9 @@ public partial class MyPage : Page
 
 ## Dependency Injection via Base Page Class
 
-If you would rather not automatically inject properties using a module (e.g., the `AttributedInjectionModule` or `PropertyInjectionModule` as mentioned earlier), you can integrate Autofac in a more manual manner by creating a base page class that does [manual dependency resolution](WebFormsIntegration#Manual_Dependency_Resolution) during the PreInit phase of the page request lifecycle.
+If you would rather not automatically inject properties using a module (e.g., the `AttributedInjectionModule` or `PropertyInjectionModule` as mentioned earlier), you can integrate Autofac in a more manual manner by creating a base page class that does [manual dependency resolution](#wiki-manual-dependency-resolution) during the PreInit phase of the page request lifecycle.
 
-This option allows you to derive pages that require dependency injection from a common base page class. Doing this may be desirable if you have only a very few pages that require dependency injection and you don't want the `AttributedInjectionModule` in the pipeline. (You still need the `ContainerDisposalModule`.) If you have more than a small few pages it may be beneficial to consider [explicit injection via attributes](WebFormsIntegration#Explicit_Injection_via_Attributes).
+This option allows you to derive pages that require dependency injection from a common base page class. Doing this may be desirable if you have only a very few pages that require dependency injection and you don't want the `AttributedInjectionModule` in the pipeline. (You still need the `ContainerDisposalModule`.) If you have more than a small few pages it may be beneficial to consider [explicit injection via attributes](#wiki-explicit-injection-via-attributes).
 
 ```csharp
 protected void Page_PreInit(object sender, EventArgs e)
