@@ -15,67 +15,77 @@ Autofac can read standard .NET application config files like `app.config` or `we
 ## Using Application Configuration
 If you want to put Autofac in your application configuration file, you need to declare a section handler somewhere near the top of your config file.
 
-    <?xml version="1.0" encoding="utf-8" ?>
-    <configuration>
-      <configSections>
-        <section name="autofac" type="Autofac.Configuration.SectionHandler, Autofac.Configuration"/>
-      </configSections>
+```xml
+<?xml version="1.0" encoding="utf-8" ?>
+<configuration>
+  <configSections>
+    <section name="autofac" type="Autofac.Configuration.SectionHandler, Autofac.Configuration"/>
+  </configSections>
+```
 
 Then your application configuration file should contain the named section (e.g., `autofac`) with the Autofac configuration XML.
 
 In your application, you need to register the `Autofac.Configuration.ConfigurationSettingsReader` and tell it the name of your configuration section.
 
-    var builder = new ContainerBuilder();
-    builder.RegisterModule(new ConfigurationSettingsReader("autofac"));
-    // Register other components and call Build() to create the container...
+```csharp
+var builder = new ContainerBuilder();
+builder.RegisterModule(new ConfigurationSettingsReader("autofac"));
+// Register other components and call Build() to create the container...
+```
 
 ## Using Your Own XML File
 If you don't want your Autofac config tied to your application configuration file, you can create a separate, standalone XML file with the Autofac XML configuration. The root node will be the same thing that you'd normally see in the application config, like...
 
-    <?xml version="1.0" encoding="utf-8" ?>
-    <autofac>
-      <components>
-        <!-- ... -->
-      <components>
-      <modules>
-        <!-- ... -->
-      </modules>
-    </autofac>
+```xml
+<?xml version="1.0" encoding="utf-8" ?>
+<autofac>
+  <components>
+    <!-- ... -->
+  <components>
+  <modules>
+    <!-- ... -->
+  </modules>
+</autofac>
+```
 
 In your application, you need to register the `Autofac.Configuration.XmlFileReader` and tell it the location of your file.
 
-    var builder = new ContainerBuilder();
-    builder.RegisterModule(new XmlFileReader("autofac.config"));
-    // Register other components and call Build() to create the container...
+```csharp
+var builder = new ContainerBuilder();
+builder.RegisterModule(new XmlFileReader("autofac.config"));
+// Register other components and call Build() to create the container...
+```
 
 # Syntax
 Your Autofac XML configuration should describe components, modules, and referenced files:
 
-    <autofac defaultAssembly="Autofac.Example.Calculator.Api">
-      <components>
-        <component
-          type="Autofac.Example.Calculator.Addition.Add, Autofac.Example.Calculator.Addition"
-          service="Autofac.Example.Calculator.Api.IOperation" />
-        <component
-          type="Autofac.Example.Calculator.Division.Divide, Autofac.Example.Calculator.Division"
-          service="Autofac.Example.Calculator.Api.IOperation"
-          inject-properties="yes">
-          <parameters>
-            <parameter name="places" value="4" />
-          </parameters>
-          <properties>
-            <property name="EnableExceptions" value="true" />
-          </properties>
-        </component>
-      </components>
-      <modules>
-        <module type="CalculationModule" />
-      </modules>
-      <files>
-        <file name="Controllers.config" section="controllers" />
-        <file name="Services.config" />
-      </files>
-    </autofac>
+```xml
+<autofac defaultAssembly="Autofac.Example.Calculator.Api">
+  <components>
+    <component
+      type="Autofac.Example.Calculator.Addition.Add, Autofac.Example.Calculator.Addition"
+      service="Autofac.Example.Calculator.Api.IOperation" />
+    <component
+      type="Autofac.Example.Calculator.Division.Divide, Autofac.Example.Calculator.Division"
+      service="Autofac.Example.Calculator.Api.IOperation"
+      inject-properties="yes">
+      <parameters>
+        <parameter name="places" value="4" />
+      </parameters>
+      <properties>
+        <property name="EnableExceptions" value="true" />
+      </properties>
+    </component>
+  </components>
+  <modules>
+    <module type="CalculationModule" />
+  </modules>
+  <files>
+    <file name="Controllers.config" section="controllers" />
+    <file name="Services.config" />
+  </files>
+</autofac>
+```
         
 
 The `defaultAssembly` attribute is optional, allowing namespace-qualified rather than fully-qualified type names to be used. This can save some clutter and typing, especially if you use one configuration file per assembly (see "Additional Config Files," below).
