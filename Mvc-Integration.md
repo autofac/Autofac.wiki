@@ -297,5 +297,5 @@ Remove references to `Autofac.Integration.Web.dll` and `Autofac.Integration.Web.
 
 ## Update Changed Items
 
-- **Fix model binder injection.** If you were making use of the model binder injection from the previous integration please ensure that you now also register the `AutofacModelBinderProvider`. Instructions on how to do this can be found under [Register Model Binders](Mvc-Integration#Register-Model-Binders).
-- **Fix filter attribute injection.** If you were using the ExtensibleActionInvoker to perform property injection on filter attributes, you should now use the filter provider outlined in the [Inject Properties Into FilterAttributes](Mvc-Integration#Inject-Properties-Into-FilterAttributes) section below.
+- **Fix model binder injection.** If you were making use of the model binder injection from the previous integration please ensure that you now also register the `AutofacModelBinderProvider`. Instructions on how to do this can be found under [Register Model Binders](Mvc-Integration#register-model-binders).
+- **Fix filter attribute injection.** If you were using the ExtensibleActionInvoker to perform property injection on filter attributes, you should now use the filter provider outlined in the [Inject Properties Into FilterAttributes](Mvc-Integration#inject-properties-into-filterattributes) section below.
