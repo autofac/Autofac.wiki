@@ -45,7 +45,7 @@ Welcome to the Autofac wiki!
     - [[Log4Net|Log4 Net Integration]]
     - [[FakeItEasy Auto Faking|FakeItEasy]]
     - [[Moq Auto Mocking|Moq Integration]] ([[Release Notes|Moq Auto Mocking Release Notes]])
-    - [[Common Service Locator Implementation|Common Service Locator]]
+    - [[Common Service Locator Implementation|Common Service Locator]] ([[Release Notes|Common Service Locator Release Notes]])
     - [[Enterprise Library 5 Configurator|Enterprise Library Configurator]]
     - [[NHibernate Integration|NHibernate]]
 - Guidance
