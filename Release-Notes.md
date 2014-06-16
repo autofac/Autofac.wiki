@@ -1,5 +1,9 @@
 # A list of changes and bug fixes included in recent versions.
 
+#3.5.0
+
+ - Resolved issue #512: Added Windows Phone 8.1 (`wpa81`) target to NuGet package and switched to build under Profile328 (`portable-net4+sl5+netcore45+wpa81+wp8+MonoAndroid1+MonoTouch1`)
+
 # 3.4.0
 
 - Resolved issue [issue 466](https://github.com/autofac/Autofac/issues/466): Pushed the notion of per-request lifetime scope into Autofac core. Individual web/OWIN request mechanisms have been marked obsolete in favor of the new central method.
