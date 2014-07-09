@@ -1,4 +1,4 @@
-# A list of changes and bug fixes included in recent versions.
+A list of changes and bug fixes included in recent versions of core Autofac.
 
 #3.5.0
 
