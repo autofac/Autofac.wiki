@@ -57,6 +57,7 @@ Welcome to the Autofac wiki!
 - The Project
     - [[Contribution guidelines|Contribution Guidelines]]
     - [[Finding training or support|Commercial Support]]
-    - [[Release Notes|Release Notes]]
+    - [[Autofac Core Release Notes|Release Notes]]
+    - [[Autofac Configuration Release Notes|Configuration Release Notes]]
     - [[Configuration Release Notes|Configuration Release Notes]]
     - [[Glossary|Domain Model]]
