@@ -1,4 +1,10 @@
-# A list of changes and bug fixes included in recent versions.
+A list of changes and bug fixes included in recent versions of the Autofac XML Configuration package.
+
+# 3.3.0
+## Changes
+
+- Added an `AppSettingsModule` to enable configuration of module parameters using `appSettings`.
+- Resolved issue #[546](../issues/546): Added `auto-activate` attribute on components to enable auto activation via config.
 
 # 3.2.0
 
