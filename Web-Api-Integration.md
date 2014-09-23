@@ -29,7 +29,7 @@ var builder = new ContainerBuilder();
 builder.RegisterApiControllers(Assembly.GetExecutingAssembly());
 
 // Register other dependencies.
-builder.Register(c => new Logger()).As<ILogger>().InstancePerApiRequest();
+builder.Register(c => new Logger()).As<ILogger>().InstancePerRequest();
 
 // Build the container.
 var container = builder.Build();
