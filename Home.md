@@ -1,3 +1,5 @@
+**We have [a new documentation site in progress](http://autofac.readthedocs.org/) - check it out: http://autofac.readthedocs.org/**
+
 Welcome to the Autofac wiki!
 
 - [[Getting started|Getting Started]]
