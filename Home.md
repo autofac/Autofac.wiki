@@ -1,65 +1,32 @@
-**We have [a new documentation site in progress](http://autofac.readthedocs.org/) - check it out: http://autofac.readthedocs.org/**
+# Documentation
 
-Welcome to the Autofac wiki!
+**[The Autofac documentation has been moved to the official doc site](http://autofac.readthedocs.org/) - check it out: http://autofac.readthedocs.org/**
 
-- [[Getting started|Getting Started]]
-- [[NuGet packages|Nu Get Packages]]
-- Registering Components
-    - [[Creating components|Component Creation]]
-    - [[Service types, names and keys|Typed Named And Keyed Services]]
-    - [[Autowiring]]
-    - [[Scanning assemblies|Scanning]]
-    - [[Lifetime events|Lifetime Events]]
-    - [[Property injection|Property Injection]]
-    - [[Method injection|Method Injection]]
-    - [[Passing parameters|Resolve Parameters]]
-    - [[Metadata]]
-    - [[Circular dependencies|Circular Dependencies]]
-    - [[Implicitly-supported relationship types|Relationship Types]]
-    - [[Open generics|Open Generics]]
-    - [[Adapters and decorators|Adapters And Decorators]]
-    - [[Structuring with modules|Structuring With Modules]]
-    - [[XML configuration|Xml Configuration]]
-- Controlling Scope and Lifetime
-    - [[Instance scope|Instance Scope]]
-    - [[Owned instances|Owned Instances]]
-    - [[Delegate factories|Delegate Factories]]
-    - [[Thread-scoping|Thread Scoping]]
-    - [[Disposable components|Deterministic Disposal]]
-    - [[Running code at startup|Startable]]
-- [[Integration]]
-    - [[ASP.NET Integration Overview|Asp Net Integration]]
-    - [[ASP.NET WebForms|Web Forms Integration]] ([[Release Notes|Web Forms Integration Release Notes]])
-    - [[ASP.NET MVC|Mvc Integration]] ([[Release Notes|Mvc Integration Release Notes]])
-    - [[ASP.NET Web API|Web Api Integration]] ([[Release Notes|Web Api Integration Release Notes]])
-    - [[ASP.NET SignalR|SignalR Integration]] ([[Release Notes|SignalR Integration Release Notes]])
-    - [[WCF|Wcf Integration]]
-    - [[MEF|Mef Integration]] ([[Release Notes|Mef Integration Release Notes]])
-    - [[RIA/DomainServices|RIA Services]]
-- Internals
-    - [[Registration sources|Registration Sources]]
-    - [[Concurrency|Concurrency]]
-- Extras
-    - [[Castle DynamicProxy 2 Support|Dynamic Proxy2]] ([[Release Notes|Dynamic Proxy2 Release Notes]])
-    - [[Aggregate Services|Aggregate Service]] ([[Release Notes|Aggregate Service Release Notes]])
-    - [[Multitenant Applications|Multitenant Integration]] ([[Release Notes|Multitenant Integration Release Notes]])
-    - [[Attribute Metadata|Attribute Metadata]] ([[Release Notes|Attribute Metadata Release Notes]])
-    - [[Log4Net|Log4 Net Integration]]
-    - [[FakeItEasy Auto Faking|FakeItEasy]]
-    - [[Moq Auto Mocking|Moq Integration]] ([[Release Notes|Moq Auto Mocking Release Notes]])
-    - [[Common Service Locator Implementation|Common Service Locator]] ([[Release Notes|Common Service Locator Release Notes]])
-    - [[Enterprise Library 5 Configurator|Enterprise Library Configurator]]
-    - [[NHibernate Integration|NHibernate]]
-- Guidance
-    - [[Best practices|Best Practices]]
-    - [[Improving performance|Improving Performance]]
-    - [[Use with existing applications|Existing Applications]]
-    - [[FAQ|Frequently Asked Questions]]
-    - [[VisualBasic example|Visual Basic Example]]
-- The Project
-    - [[Contribution guidelines|Contribution Guidelines]]
-    - [[Finding training or support|Commercial Support]]
-    - [[Autofac Core Release Notes|Release Notes]]
-    - [[Autofac Configuration Release Notes|Configuration Release Notes]]
-    - [[Configuration Release Notes|Configuration Release Notes]]
-    - [[Glossary|Domain Model]]
+# Release Notes
+
+  - Core components
+    - [[Autofac Core|Release Notes]]
+    - [[Autofac Configuration|Configuration Release Notes]]
+  - Integration libraries
+    - ASP.NET
+      - [[Web Forms|Web Forms Integration Release Notes]]
+      - [[MVC|Mvc Integration Release Notes]]
+      - [[Web API|Web Api Integration Release Notes]]
+      - [[SignalR|SignalR Integration Release Notes]]
+      - RIA/DomainServices
+      - OWIN
+        - OWIN Core
+        - OWIN / Web API
+        - OWIN / MVC
+    - WCF
+    - [[MEF|Mef Integration Release Notes]]
+    - [[Common Service Locator Implementation|Common Service Locator Release Notes]]
+    - Enterprise Library 5 Configurator
+    - NHibernate
+    - [[Moq Auto Mocking|Moq Auto Mocking Release Notes]]
+    - FakeItEasy
+  - Extended features
+    - [[Aggregate Services|Aggregate Service Release Notes]]
+    - [[Attribute Metadata|Attribute Metadata Release Notes]]
+    - [[Castle DynamicProxy 2 Support|Dynamic Proxy2 Release Notes]]
+    - [[Multitenant Applications|Multitenant Integration Release Notes]]
