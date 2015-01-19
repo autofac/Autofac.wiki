@@ -1,2 +1,1 @@
-Vidi sad
-Mene nema
+.
