@@ -1,4 +1,8 @@
-# A list of changes and bug fixes included in recent versions.
+# 4.0.0
+
+- Fixed KeyNotFoundException when using services with open generics. ([PR #1](https://github.com/autofac/Autofac.Extras.AggregateService/pull/1))
+- Updated to .NET 4.5 with associated code access security model.
+- Added support for Autofac 4.0.0.
 
 # 3.0.3
 
