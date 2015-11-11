@@ -13,7 +13,7 @@
       - [[MVC|Mvc Integration Release Notes]]
       - [[Web API|Web Api Integration Release Notes]]
       - [[SignalR|SignalR Integration Release Notes]]
-      - RIA/DomainServices
+      - [[RIA/DomainServices|Domain Services Release Notes]]
       - OWIN
         - OWIN Core
         - OWIN / Web API
