@@ -15,7 +15,7 @@
       - [[SignalR|SignalR Integration Release Notes]]
       - [[RIA/DomainServices|Domain Services Release Notes]]
       - OWIN
-        - OWIN Core
+        - [[OWIN Core|OWIN Core Release Notes]]
         - OWIN / Web API
         - OWIN / MVC
     - WCF
