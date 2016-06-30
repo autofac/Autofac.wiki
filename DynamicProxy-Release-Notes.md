@@ -1,5 +1,11 @@
 # A list of changes and bug fixes included in recent versions.
 
+# 4.0.0
+
+- Package renamed to Autofac.Extras.DynamicProxy.
+- Updated minimum framework target to .NET 4.5.1.
+- Added support for Autofac 4.0.0.
+
 # 3.0.3
 
 ## Changes
