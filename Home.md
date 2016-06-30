@@ -28,5 +28,5 @@
   - Extended features
     - [[Aggregate Services|Aggregate Service Release Notes]]
     - [[Attribute Metadata|Attribute Metadata Release Notes]]
-    - [[Castle DynamicProxy 2 Support|Dynamic Proxy2 Release Notes]]
+    - [[Castle DynamicProxy Support|DynamicProxy Release Notes]]
     - [[Multitenant Applications|Multitenant Integration Release Notes]]
