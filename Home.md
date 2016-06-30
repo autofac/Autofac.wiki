@@ -24,7 +24,7 @@
     - [[Enterprise Library 5 Configurator|Enterprise Library Configurator Release Notes]]
     - [[NHibernate|NHibernate Release Notes]]
     - [[Moq Auto Mocking|Moq Auto Mocking Release Notes]]
-    - FakeItEasy
+    - [[FakeItEasy|FakeItEasy Release Notes]]
   - Extended features
     - [[Aggregate Services|Aggregate Service Release Notes]]
     - [[Attribute Metadata|Attribute Metadata Release Notes]]
