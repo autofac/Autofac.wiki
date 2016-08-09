@@ -1,4 +1,7 @@
-# A list of changes and bug fixes included in recent versions.
+# 4.0.0
+
+- **Autofac.Extras.Multitenant is now Autofac.Multitenant.**
+- Added netstandard 1.1 / .NET 4.5.1 support.
 
 # 3.1.0
 
