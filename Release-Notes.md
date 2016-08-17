@@ -1,5 +1,29 @@
 A list of changes and bug fixes included in recent versions of core Autofac.
 
+#4.0.0
+
+- Support for .NET Core and UWP (Universal Windows Platform).
+
+- Implementation of the `Microsoft.Extensions.DependencyInjection` abstraction. This can be found in the [`Autofac.Extensions.DependencyInjection`](https://www.nuget.org/packages/Autofac.Extensions.DependencyInjection) NuGet package.
+
+- The `PreserveExistingDefaults` option now works correctly across lifetime scopes when registrations are added during the creation of a child lifetime scope.
+
+- The ability to provide an `IPropertySelector` to choose which properties should be property injected.
+
+- More type and component registration descriptions to exception messages for easier debugging.
+
+- `AsImplementedInterfaces` now includes the actual interface being registered preventing the need to call `AsSelf` as well.
+
+- Performance improvements in a number of core components.
+
+- A backwards-compatibility polyfill for the `Serializable` attribute so that .NET 4.5.1 consumers can serialize `DependencyResolutionException` across `AppDomain` etc. as was possible prior to migrating to PCL.
+
+- Details are provided on the specific registration that fails when a tagged lifetime scope can't be found.
+
+- A `DependencyResolutionException` is thrown if an `InstancePerLifetimeScope` service attempts to create an instance of itself during its construction.
+
+- Added assembly scanning overloads of `AsClosedTypesOf` that accepts a `serviceKey` or `serviceKeyMapping` for keyed registrations.
+
 #3.5.0
 
  - Resolved [issue 512](https://github.com/autofac/Autofac/issues/512): Added Windows Phone 8.1 (`wpa81`) target to NuGet package and switched to build under Profile328 (`portable-net4+sl5+netcore45+wpa81+wp8+MonoAndroid1+MonoTouch1`)
