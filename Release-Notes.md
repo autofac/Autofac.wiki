@@ -1,5 +1,9 @@
 A list of changes and bug fixes included in recent versions of core Autofac.
 
+#4.0.1
+- Updated minimum specific .NET framework target to be .NET 4.5.
+- Removed specific `uap10.0` framework target since it's covered by `netstandard1.1`.
+
 #4.0.0
 
 - Support for .NET Core and UWP (Universal Windows Platform).
