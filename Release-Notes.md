@@ -1,5 +1,8 @@
 A list of changes and bug fixes included in recent versions of core Autofac.
 
+#4.1.0
+- Fixed #789: Property injection was incorrectly considering parameters during resolution. `InjectProperties` now allows parameters to be passed if that functionality is required.
+
 #4.0.1
 - Updated minimum specific .NET framework target to be .NET 4.5.
 - Removed specific `uap10.0` framework target since it's covered by `netstandard1.1`.
