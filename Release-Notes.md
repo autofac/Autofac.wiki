@@ -9,7 +9,7 @@ A list of changes and bug fixes included in recent versions of core Autofac.
 
 #4.0.0
 
-- Support for .NET Core and UWP (Universal Windows Platform).
+- **New target platform set `netstandard1.1`**. This includes support for .NET Core and UWP (Universal Windows Platform). You can read more about the new `netstandard` target framework monikers and the associated compatibility [on the .NET Core documentation](https://docs.microsoft.com/en-us/dotnet/articles/standard/library).
 
 - Implementation of the `Microsoft.Extensions.DependencyInjection` abstraction. This can be found in the [`Autofac.Extensions.DependencyInjection`](https://www.nuget.org/packages/Autofac.Extensions.DependencyInjection) NuGet package.
 
