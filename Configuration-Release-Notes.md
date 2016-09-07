@@ -1,3 +1,7 @@
+# 4.0.1
+
+- Updated to target .NET 4.5 for larger compatibility with Autofac core.
+
 # 4.0.0
 
 - Switched from using XML configuration to using [Microsoft.Extensions.Configuration](https://github.com/aspnet/Configuration) - enables XML, JSON, or other configuration formats supported by that package.
