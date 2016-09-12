@@ -1,5 +1,13 @@
 # A list of changes and bug fixes included in recent versions.
 
+# 4.1.0
+
+- Unsealed `InterceptAttribute`.
+
+# 4.0.1
+
+- Reduced minimum framework target to .NET 4.5.
+
 # 4.0.0
 
 - Package renamed to Autofac.Extras.DynamicProxy.
