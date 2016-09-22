@@ -1,5 +1,11 @@
 A list of changes and bug fixes included in recent versions of core Autofac.
 
+#4.1.1
+- Fixed [#728](https://github.com/autofac/Autofac/issues/728): `AnyConcreteTypeNotAlreadyRegisteredSource` now ignores string parameters.
+- Fixed [#790](https://github.com/autofac/Autofac/issues/790): `ContravariantRegistrationSource` now correctly ignores value types.
+- Fixed [#794](https://github.com/autofac/Autofac/issues/794): Incorrect handling of generic parameter constraints.
+- Fixed [#799](https://github.com/autofac/Autofac/issues/799): Inject unset properties now handles exceptions thrown during property get operations.
+
 #4.1.0
 - Fixed [#789](https://github.com/autofac/Autofac/issues/789): Property injection was incorrectly considering parameters during resolution. `InjectProperties` now allows parameters to be passed if that functionality is required.
 
