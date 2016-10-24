@@ -1,3 +1,7 @@
+# 4.0.1
+
+- Fixed [#20](https://github.com/autofac/Autofac.WebApi/issues/20) - A custom controller type name suffix can now be provided to the `RegisterApiControllers` method.
+
 # 4.0.0
 - Fixed [#6](https://github.com/autofac/Autofac.WebApi/issues/6) and [#14](https://github.com/autofac/Autofac.WebApi/issues/14): The Autofac filter interfaces now use `Task`/async based method signatures rather than synchronous signatures. This avoids using `Task.Run` or other methods to convert async to synchronous where `HttpContext.Current` could sometimes get lost.
 - Fixed [#8](https://github.com/autofac/Autofac.WebApi/issues/8): Marked `RegisterModelBinders` as obsolete since it doesn't actually register the model binders such that they hook into dependency injection. Use the `AsModelBinderForTypes()` extension on binder registrations instead.
