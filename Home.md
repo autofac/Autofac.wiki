@@ -4,8 +4,9 @@
 
 # Release Notes
 
+Unless otherwise noted here, release notes for individual components are found in the "releases" section of the associated GitHub repository.
+
   - Core components
-    - [[Autofac Core|Release Notes]]
     - [[Autofac Configuration|Configuration Release Notes]]
   - Integration libraries
     - ASP.NET
