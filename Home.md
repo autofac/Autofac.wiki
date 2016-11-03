@@ -4,7 +4,9 @@
 
 # Release Notes
 
-Unless otherwise noted here, release notes for individual components are found in the "releases" section of the associated GitHub repository.
+**Unless otherwise noted here, release notes for individual components are found in the "releases" section of the associated GitHub repository.**
+
+Release notes that _aren't_ yet moved to the GitHub releases feature:
 
   - Core components
     - [[Autofac Configuration|Configuration Release Notes]]
