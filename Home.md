@@ -8,8 +8,6 @@
 
 Release notes that _aren't_ yet moved to the GitHub releases feature:
 
-  - Core components
-    - [[Autofac Configuration|Configuration Release Notes]]
   - Integration libraries
     - ASP.NET
       - [[Web Forms|Web Forms Integration Release Notes]]
