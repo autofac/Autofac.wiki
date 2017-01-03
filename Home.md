@@ -14,11 +14,7 @@ Release notes that _aren't_ yet moved to the GitHub releases feature:
       - [[MVC|Mvc Integration Release Notes]]
       - [[Web API|Web Api Integration Release Notes]]
       - [[SignalR|SignalR Integration Release Notes]]
-      - OWIN
-        - [[OWIN Core|OWIN Core Release Notes]]
-        - OWIN / Web API
-        - OWIN / MVC
-    - WCF
+      - [[OWIN Core|OWIN Core Release Notes]]
     - [[MEF|Mef Integration Release Notes]]
     - [[Enterprise Library 5 Configurator|Enterprise Library Configurator Release Notes]]
     - [[NHibernate|NHibernate Release Notes]]
