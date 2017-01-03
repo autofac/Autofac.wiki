@@ -21,7 +21,6 @@ Release notes that _aren't_ yet moved to the GitHub releases feature:
         - OWIN / MVC
     - WCF
     - [[MEF|Mef Integration Release Notes]]
-    - [[Common Service Locator Implementation|Common Service Locator Release Notes]]
     - [[Enterprise Library 5 Configurator|Enterprise Library Configurator Release Notes]]
     - [[NHibernate|NHibernate Release Notes]]
     - [[Moq Auto Mocking|Moq Auto Mocking Release Notes]]
