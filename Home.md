@@ -14,6 +14,4 @@ Release notes that _aren't_ yet moved to the GitHub releases feature:
     - [[Web API|Web Api Integration Release Notes]]
     - [[SignalR|SignalR Integration Release Notes]]
     - [[OWIN Core|OWIN Core Release Notes]]
-  - Extended features
-    - [[Multitenant Applications|Multitenant Integration Release Notes]]
-    - [[Multitenant WCF Applications|Multitenant WCF Integration Release Notes]]
+  - [[Multitenant WCF Applications|Multitenant WCF Integration Release Notes]]
