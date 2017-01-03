@@ -14,7 +14,6 @@ Release notes that _aren't_ yet moved to the GitHub releases feature:
       - [[MVC|Mvc Integration Release Notes]]
       - [[Web API|Web Api Integration Release Notes]]
       - [[SignalR|SignalR Integration Release Notes]]
-      - [[RIA/DomainServices|Domain Services Release Notes]]
       - OWIN
         - [[OWIN Core|OWIN Core Release Notes]]
         - OWIN / Web API
