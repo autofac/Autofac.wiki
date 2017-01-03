@@ -16,7 +16,6 @@ Release notes that _aren't_ yet moved to the GitHub releases feature:
       - [[SignalR|SignalR Integration Release Notes]]
       - [[OWIN Core|OWIN Core Release Notes]]
     - [[MEF|Mef Integration Release Notes]]
-    - [[Enterprise Library 5 Configurator|Enterprise Library Configurator Release Notes]]
     - [[NHibernate|NHibernate Release Notes]]
     - [[Moq Auto Mocking|Moq Auto Mocking Release Notes]]
     - [[FakeItEasy|FakeItEasy Release Notes]]
