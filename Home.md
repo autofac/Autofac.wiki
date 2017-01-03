@@ -27,7 +27,6 @@ Release notes that _aren't_ yet moved to the GitHub releases feature:
     - [[Moq Auto Mocking|Moq Auto Mocking Release Notes]]
     - [[FakeItEasy|FakeItEasy Release Notes]]
   - Extended features
-    - [[Attribute Metadata|Attribute Metadata Release Notes]]
     - [[Castle DynamicProxy Support|DynamicProxy Release Notes]]
     - [[Multitenant Applications|Multitenant Integration Release Notes]]
     - [[Multitenant WCF Applications|Multitenant WCF Integration Release Notes]]
