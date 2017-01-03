@@ -1,6 +1,6 @@
 # Documentation
 
-**[The Autofac documentation has been moved to the official doc site](http://autofac.readthedocs.org/) - check it out: http://autofac.readthedocs.org/**
+**[The Autofac documentation has been moved to the official doc site](http://autofac.readthedocs.io/) - check it out: http://autofac.readthedocs.io/**
 
 # Release Notes
 
@@ -8,14 +8,12 @@
 
 Release notes that _aren't_ yet moved to the GitHub releases feature:
 
-  - Integration libraries
-    - ASP.NET
-      - [[Web Forms|Web Forms Integration Release Notes]]
-      - [[MVC|Mvc Integration Release Notes]]
-      - [[Web API|Web Api Integration Release Notes]]
-      - [[SignalR|SignalR Integration Release Notes]]
-      - [[OWIN Core|OWIN Core Release Notes]]
-    - [[MEF|Mef Integration Release Notes]]
+  - ASP.NET integration
+    - [[Web Forms|Web Forms Integration Release Notes]]
+    - [[MVC|Mvc Integration Release Notes]]
+    - [[Web API|Web Api Integration Release Notes]]
+    - [[SignalR|SignalR Integration Release Notes]]
+    - [[OWIN Core|OWIN Core Release Notes]]
   - Extended features
     - [[Multitenant Applications|Multitenant Integration Release Notes]]
     - [[Multitenant WCF Applications|Multitenant WCF Integration Release Notes]]
