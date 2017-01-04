@@ -1,12 +1,7 @@
 # Documentation
 
-**[The Autofac documentation has been moved to the official doc site](http://autofac.readthedocs.io/) - check it out: http://autofac.readthedocs.io/**
+[Autofac documentation has an official doc site](http://autofac.readthedocs.io/) - check it out: **http://autofac.readthedocs.io/**
 
 # Release Notes
 
-**Unless otherwise noted here, release notes for individual components are found in the "releases" section of the associated GitHub repository.**
-
-Release notes that _aren't_ yet moved to the GitHub releases feature:
-
-  - ASP.NET integration
-    - [[Web API|Web Api Integration Release Notes]]
+Release notes are published alongside the associated release in each repository.
