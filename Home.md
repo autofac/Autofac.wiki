@@ -9,5 +9,4 @@
 Release notes that _aren't_ yet moved to the GitHub releases feature:
 
   - ASP.NET integration
-    - [[Web Forms|Web Forms Integration Release Notes]]
     - [[Web API|Web Api Integration Release Notes]]
