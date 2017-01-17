@@ -1,0 +1,1 @@
+Release notes for Autofac.WebApi/Autofac.WebApi2 can be found in the releases section of it's repo: [https://github.com/autofac/Autofac.WebApi/releases](https://github.com/autofac/Autofac.WebApi/releases)
